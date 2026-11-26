@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="sk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4efe6">
+  <meta name="description" content="Detail produktu LUXE — starostlivo vybraná kozmetika pre každodenný rituál krásy.">
+  <title>LUXE — Detail produktu</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header site-header--product">
+    <a class="back-link" href="katalog.html"><span aria-hidden="true">←</span> SPÄŤ</a>
+    <a class="wordmark" href="index.html" aria-label="LUXE — hlavná stránka">LUXE</a>
+    <nav class="header-actions" aria-label="Košík">
+      <button class="icon-button cart-trigger" type="button" aria-label="Košík, 0 položiek" aria-haspopup="dialog" aria-expanded="false" aria-controls="cart-dialog">
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none">
+          <path d="M3.5 4h2l2.2 11.1a2 2 0 0 0 2 1.6h8.5a2 2 0 0 0 1.9-1.4L22 8H7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="10" cy="20" r="1" fill="currentColor"/>
+          <circle cx="18" cy="20" r="1" fill="currentColor"/>
+        </svg>
+        <span class="cart-count" id="cart-count" aria-hidden="true">0</span>
+      </button>
+    </nav>
+  </header>
+
+  <dialog class="cart-dialog" id="cart-dialog" aria-labelledby="cart-title">
+    <div class="cart-header">
+      <div>
+        <p class="eyebrow">Váš výber</p>
+        <h2 id="cart-title">Košík<span class="period">.</span></h2>
+      </div>
+      <button class="icon-button cart-close" type="button" aria-label="Zavrieť košík">
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none">
+          <path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+    <p class="cart-empty" id="cart-empty">Váš košík je zatiaľ prázdny.</p>
+    <ul class="cart-items" id="cart-items" aria-live="polite"></ul>
+    <div class="cart-footer">
+      <p class="cart-total">Spolu <strong id="cart-total">0,00 €</strong></p>
+      <button class="checkout-button" id="checkout-button" type="button" disabled>Prejsť k nákupu</button>
+      <button class="continue-shopping-button" id="continue-shopping-button" type="button">Pokračovať v nákupe</button>
+    </div>
+  </dialog>
+  <p class="cart-announcement" id="cart-announcement" aria-live="polite"></p>
+
+  <main id="product-detail">
+    <section class="product-detail-page" aria-labelledby="detail-name">
+      <div class="product-detail-layout" id="product-detail-layout" hidden>
+        <div class="product-detail-gallery">
+          <div class="product-gallery-main" id="product-gallery-main" aria-label="Hlavný náhľad produktu" data-gallery-view="front"></div>
+          <div class="product-gallery-thumbnails" id="product-gallery" aria-label="Ďalšie náhľady produktu"></div>
+        </div>
+        <div class="product-detail-copy">
+          <p class="eyebrow product-detail-category" id="detail-category"></p>
+          <h1 id="detail-name"></h1>
+          <p class="product-detail-size" id="detail-size"></p>
+          <p class="product-detail-description" id="detail-description"></p>
+          <p class="product-detail-effects"><span>ÚČINKY</span><span id="detail-effects"></span></p>
+          <p class="product-detail-price" id="detail-price"></p>
+          <button class="checkout-button add-to-cart product-detail-add" id="detail-add-to-cart" type="button">PRIDAŤ DO KOŠÍKA</button>
+          <div class="product-detail-information">
+            <section aria-labelledby="inci-title">
+              <h2 id="inci-title">ZLOŽENIE (INCI)</h2>
+              <p id="detail-inci"></p>
+            </section>
+            <section aria-labelledby="use-title">
+              <h2 id="use-title">SPÔSOB POUŽITIA</h2>
+              <p id="detail-use"></p>
+            </section>
+          </div>
+        </div>
+      </div>
+      <p class="product-detail-error" id="product-detail-error" role="status" hidden>Produkt sa nenašiel. <a class="text-link" href="katalog.html">Prejsť do katalógu</a></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="wordmark" href="index.html">LUXE</a>
+    <p>Starostlivosť s citom pre detail.</p>
+    <a class="back-to-top" href="katalog.html">Späť do katalógu <span aria-hidden="true">↑</span></a>
+    <span class="copyright">© <span id="current-year">2025</span> LUXE</span>
+  </footer>
+</body>
+</html>

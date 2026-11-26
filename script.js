@@ -8,6 +8,113 @@ const searchInput = document.querySelector("#search-input");
 const productCards = [...document.querySelectorAll(".product-card")];
 const searchResults = document.querySelector("#search-results");
 
+const productDetails = {
+  "glow-serum": {
+    name: "Rozjasňujúce sérum",
+    category: "SÉRUM · LUXE",
+    size: "30 ml",
+    price: 34,
+    description: "Ľahké každodenné sérum s vitamínom C, ktoré pomáha pleti pôsobiť rozžiarenejšie a zjednotenejšie. Rýchlo sa vstrebáva a zanecháva príjemný, hydratovaný pocit bez ťažkého filmu.",
+    effects: "Rozjasňuje vzhľad pleti, podporuje rovnomernejší tón a dodáva pleti hydratáciu.",
+    inci: "Aqua, Glycerin, Propanediol, Ascorbyl Glucoside, Sodium Hyaluronate, Panthenol, Xanthan Gum, Sodium Citrate, Citric Acid, Phenoxyethanol, Ethylhexylglycerin.",
+    use: "Ráno alebo večer naneste 2 až 3 kvapky na čistú a suchú pleť. Jemne rozotrite a pokračujte hydratačným krémom. Cez deň používajte ochranu pred slnkom."
+  },
+  "daily-cream": {
+    name: "Hydratačný krém",
+    category: "KRÉM · BOTANICA",
+    size: "50 ml",
+    price: 42,
+    description: "Výživný, no ľahký krém na každodenné použitie. Kombinuje hydratačné zložky s rastlinnými olejmi, aby pomáhal udržať komfort pleti počas celého dňa.",
+    effects: "Pomáha zmierniť pocit suchosti, zjemňuje pleť a podporuje jej prirodzenú ochrannú bariéru.",
+    inci: "Aqua, Glycerin, Caprylic/Capric Triglyceride, Butyrospermum Parkii Butter, Squalane, Cetearyl Alcohol, Glyceryl Stearate Citrate, Panthenol, Tocopherol, Xanthan Gum, Sodium Benzoate, Potassium Sorbate.",
+    use: "Ráno a večer naneste primerané množstvo na čistú pleť tváre a krku. Jemne vmasírujte, kým sa krém nevstrebe."
+  },
+  "calming-oil": {
+    name: "Čistiaci pleťový olej",
+    category: "ČISTENIE · LUXE",
+    size: "100 ml",
+    price: 28,
+    description: "Jemný odličovací olej rozpúšťa každodenné nečistoty aj make-up bez zbytočného vysušovania. Pri kontakte s vodou sa mení na ľahkú emulziu, ktorá sa ľahko oplachuje.",
+    effects: "Čistí pleť, pomáha rozpustiť make-up a zanecháva pokožku jemnú a komfortnú.",
+    inci: "Helianthus Annuus Seed Oil, Caprylic/Capric Triglyceride, Polyglyceryl-4 Oleate, Simmondsia Chinensis Seed Oil, Tocopherol, Parfum.",
+    use: "Niekoľko pumpnutí rozotrite suchými rukami na suchú pleť. Navlhčite ruky, vytvorte ľahkú emulziu a dôkladne opláchnite vlažnou vodou."
+  },
+  "night-cream": {
+    name: "Nočný regeneračný krém",
+    category: "KRÉM · LUXE",
+    size: "50 ml",
+    price: 46,
+    description: "Bohatší nočný krém s príjemnou textúrou, ktorý dopĺňa večernú rutinu starostlivosti. Hydratačné a zjemňujúce zložky pomáhajú pleti cítiť sa ráno oddýchnuto.",
+    effects: "Počas noci hydratuje, zjemňuje a pomáha obnoviť komfort suchej či unavenej pleti.",
+    inci: "Aqua, Glycerin, Squalane, Butyrospermum Parkii Butter, Cetearyl Alcohol, Niacinamide, Glyceryl Stearate Citrate, Panthenol, Allantoin, Tocopherol, Xanthan Gum, Phenoxyethanol, Ethylhexylglycerin.",
+    use: "Večer naneste na čistú pleť tváre a krku ako posledný krok starostlivosti. Vynechajte bezprostredné okolie očí."
+  },
+  "hydra-tonic": {
+    name: "Hydratačné tonikum",
+    category: "TONIKUM · BOTANICA",
+    size: "150 ml",
+    price: 24,
+    description: "Osviežujúce tonikum pripraví pleť na ďalšie kroky rutiny. Ľahká vodná textúra sa rýchlo vstrebáva a pomáha pleti udržať pocit hydratácie.",
+    effects: "Osviežuje a hydratuje pleť a zanecháva ju jemnú a príjemne pružnú.",
+    inci: "Aqua, Glycerin, Aloe Barbadensis Leaf Juice, Betaine, Panthenol, Sodium Hyaluronate, Allantoin, Sodium Citrate, Citric Acid, Sodium Benzoate, Potassium Sorbate.",
+    use: "Naneste na čistú pleť dlaňami alebo kozmetickým tampónom. Neoplachujte a pokračujte sérom alebo krémom."
+  },
+  "lip-balm": {
+    name: "Vyživujúci balzam na pery",
+    category: "BALZAM · LUXE",
+    size: "15 ml",
+    price: 16,
+    description: "Ochranný balzam s rastlinnými maslami a olejmi zjemňuje suché pery a vytvára na nich príjemnú ochrannú vrstvu.",
+    effects: "Vyživuje, zjemňuje a pomáha chrániť pery pred vysušovaním.",
+    inci: "Ricinus Communis Seed Oil, Cera Alba, Butyrospermum Parkii Butter, Cocos Nucifera Oil, Helianthus Annuus Seed Oil, Tocopherol, Aroma.",
+    use: "Naneste tenkú vrstvu na pery podľa potreby počas dňa. Možno použiť aj ako výživnú nočnú starostlivosť."
+  },
+  "body-butter": {
+    name: "Telové maslo",
+    category: "TELOVÁ STAROSTLIVOSŤ · BOTANICA",
+    size: "200 ml",
+    price: 38,
+    description: "Bohaté telové maslo s krémovou textúrou sa pri nanášaní ľahko rozotiera. Je určené na pravidelnú starostlivosť o suchú pokožku tela.",
+    effects: "Intenzívne hydratuje, vyživuje a zanecháva pokožku hladkú a pružnú.",
+    inci: "Aqua, Butyrospermum Parkii Butter, Glycerin, Cocos Nucifera Oil, Caprylic/Capric Triglyceride, Cetearyl Alcohol, Glyceryl Stearate Citrate, Tocopherol, Xanthan Gum, Sodium Benzoate, Potassium Sorbate.",
+    use: "Po sprche alebo kúpeli naneste na čistú pokožku a jemne vmasírujte. Zamerajte sa na suchšie miesta, ako sú lakte a kolená."
+  },
+  "clear-mask": {
+    name: "Čistiaca pleťová maska",
+    category: "MASKA · LUXE",
+    size: "75 ml",
+    price: 32,
+    description: "Krémová maska dopĺňa týždennú rutinu čistenia. Kaolín a upokojujúce zložky pomáhajú pleť osviežiť bez nepríjemného pocitu pnutia.",
+    effects: "Pomáha absorbovať prebytočný maz, osviežuje pleť a zanecháva ju hladšiu na dotyk.",
+    inci: "Aqua, Kaolin, Glycerin, Bentonite, Caprylic/Capric Triglyceride, Aloe Barbadensis Leaf Juice, Panthenol, Allantoin, Xanthan Gum, Phenoxyethanol, Ethylhexylglycerin.",
+    use: "Raz až dvakrát týždenne naneste rovnomernú vrstvu na čistú pleť. Nechajte pôsobiť 8 až 10 minút a opláchnite vlažnou vodou."
+  }
+};
+
+productCards.forEach((card) => {
+  const productId = card.querySelector(".add-to-cart")?.dataset.productId;
+  if (!productId) return;
+
+  const visual = card.querySelector(".product-visual");
+  const title = card.querySelector(".product-info h3");
+  const product = productDetails[productId];
+  if (visual && !visual.closest("a")) {
+    const link = document.createElement("a");
+    link.className = "product-visual-link";
+    link.href = `produkt.html?id=${encodeURIComponent(productId)}`;
+    link.setAttribute("aria-label", `Zobraziť detail produktu ${product?.name || title?.textContent.trim() || ""}`);
+    visual.before(link);
+    link.append(visual);
+  }
+  if (title && !title.querySelector("a")) {
+    const link = document.createElement("a");
+    link.className = "product-name-link";
+    link.href = `produkt.html?id=${encodeURIComponent(productId)}`;
+    link.append(...title.childNodes);
+    title.append(link);
+  }
+});
+
 function normalizeText(value) {
   return value.toLocaleLowerCase("sk").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 }
@@ -175,6 +282,75 @@ function getProductVisual(productId) {
   return visual;
 }
 
+function renderProductDetail() {
+  const detailPage = document.querySelector("#product-detail");
+  if (!detailPage) return;
+
+  const productId = new URLSearchParams(window.location.search).get("id");
+  const product = productDetails[productId];
+  const layout = document.querySelector("#product-detail-layout");
+  const error = document.querySelector("#product-detail-error");
+  if (!product) {
+    layout.hidden = true;
+    error.hidden = false;
+    return;
+  }
+
+  document.title = `LUXE — ${product.name}`;
+  document.querySelector("#detail-name").textContent = product.name;
+  document.querySelector("#detail-category").textContent = product.category;
+  document.querySelector("#detail-size").textContent = product.size;
+  document.querySelector("#detail-price").textContent = currency.format(product.price);
+  document.querySelector("#detail-description").textContent = product.description;
+  document.querySelector("#detail-effects").textContent = product.effects;
+  document.querySelector("#detail-inci").textContent = product.inci;
+  document.querySelector("#detail-use").textContent = product.use;
+
+  const addButton = document.querySelector("#detail-add-to-cart");
+  addButton.dataset.productId = productId;
+  addButton.dataset.productName = product.name;
+  addButton.dataset.productPrice = String(product.price);
+  addButton.setAttribute("aria-label", `Pridať ${product.name} do košíka`);
+
+  const gallery = document.querySelector("#product-gallery");
+  const mainImage = document.querySelector("#product-gallery-main");
+  const sourceVisual = getProductVisual(productId);
+  if (!sourceVisual) return;
+  const views = [
+    { id: "front", label: "Celý produkt" },
+    { id: "detail", label: "Detail obalu" },
+    { id: "texture", label: "Detail produktu" }
+  ];
+
+  function showView(viewId) {
+    mainImage.replaceChildren(sourceVisual.cloneNode(true));
+    mainImage.dataset.galleryView = viewId;
+    gallery.querySelectorAll("[data-gallery-target]").forEach((button) => {
+      button.setAttribute("aria-pressed", String(button.dataset.galleryTarget === viewId));
+    });
+  }
+
+  gallery.replaceChildren();
+  views.forEach((view, index) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "product-gallery-thumb";
+    button.dataset.galleryTarget = view.id;
+    button.setAttribute("aria-label", view.label);
+    button.setAttribute("aria-pressed", String(index === 0));
+    const thumbnail = sourceVisual.cloneNode(true);
+    thumbnail.setAttribute("aria-hidden", "true");
+    button.append(thumbnail);
+    button.addEventListener("click", () => showView(view.id));
+    gallery.append(button);
+  });
+  showView("front");
+  layout.hidden = false;
+  error.hidden = true;
+}
+
+renderProductDetail();
+
 function saveCart() {
   const savedCart = [...cart.entries()].map(([id, item]) => ({
     id,
@@ -202,16 +378,20 @@ function renderCart() {
     const row = document.createElement("li");
     row.className = "cart-item";
 
-    const thumbnail = document.createElement("div");
+    const thumbnail = document.createElement("a");
     thumbnail.className = "cart-item-thumbnail";
-    thumbnail.setAttribute("aria-hidden", "true");
+    thumbnail.href = `produkt.html?id=${encodeURIComponent(id)}`;
+    thumbnail.setAttribute("aria-label", `Zobraziť detail produktu ${item.name}`);
     const productVisual = getProductVisual(id);
     if (productVisual) thumbnail.append(productVisual);
 
     const details = document.createElement("div");
     details.className = "cart-item-details";
     const name = document.createElement("h3");
-    name.textContent = item.name;
+    const nameLink = document.createElement("a");
+    nameLink.href = `produkt.html?id=${encodeURIComponent(id)}`;
+    nameLink.textContent = item.name;
+    name.append(nameLink);
     const price = document.createElement("p");
     price.textContent = currency.format(item.price * item.quantity);
     details.append(name, price);
