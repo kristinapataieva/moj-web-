@@ -2095,11 +2095,13 @@ button:focus-visible {
   color: var(--ink);
 }
 
-.footer-social-icons svg {
+.site-footer svg {
   display: block;
-  width: 22px;
-  height: 22px;
-  flex: 0 0 22px;
+  width: 20px !important;
+  height: 20px !important;
+  max-width: 20px !important;
+  max-height: 20px !important;
+  flex: 0 0 20px;
 }
 
 .site-footer p {
