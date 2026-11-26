@@ -11,10 +11,49 @@
   <script src="script.js" defer></script>
 </head>
 <body>
-  <header class="checkout-header">
+  <header class="site-header">
+    <div class="header-start">
+      <button class="icon-button menu-trigger" type="button" aria-label="Otvoriť navigáciu" aria-haspopup="dialog" aria-controls="site-menu-dialog">
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none">
+          <path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
     <a class="wordmark" href="index.html" aria-label="LUXE — hlavná stránka">LUXE</a>
-    <a class="back-link" href="index.html"><span aria-hidden="true">←</span> SPÄŤ</a>
+    <nav class="header-actions" aria-label="Používateľ a košík">
+      <button class="icon-button account-trigger" type="button" aria-label="Otvoriť účet" aria-haspopup="dialog" aria-controls="site-account-dialog">
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none">
+          <circle cx="12" cy="8" r="3.5" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M4.5 20c.7-3.5 3.4-5.5 7.5-5.5s6.8 2 7.5 5.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </button>
+      <button class="icon-button cart-trigger" type="button" aria-label="Košík, 0 položiek" aria-haspopup="dialog" aria-expanded="false" aria-controls="cart-dialog">
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none">
+          <path d="M3.5 4h2l2.2 11.1a2 2 0 0 0 2 1.6h8.5a2 2 0 0 0 1.9-1.4L22 8H7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="10" cy="20" r="1" fill="currentColor"/>
+          <circle cx="18" cy="20" r="1" fill="currentColor"/>
+        </svg>
+        <span class="cart-count" id="cart-count" aria-hidden="true">0</span>
+      </button>
+    </nav>
   </header>
+
+  <dialog class="cart-dialog" id="cart-dialog" aria-labelledby="cart-title">
+    <div class="cart-header">
+      <div><p class="eyebrow">Váš výber</p><h2 id="cart-title">Košík<span class="period">.</span></h2></div>
+      <button class="icon-button cart-close" type="button" aria-label="Zavrieť košík">
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <p class="cart-empty" id="cart-empty">Váš košík je zatiaľ prázdny.</p>
+    <ul class="cart-items" id="cart-items" aria-live="polite"></ul>
+    <div class="cart-footer">
+      <p class="cart-total">Spolu <strong id="cart-total">0,00 €</strong></p>
+      <button class="checkout-button" id="checkout-button" type="button" disabled>Prejsť k nákupu</button>
+      <button class="continue-shopping-button" id="continue-shopping-button" type="button">Pokračovať v nákupe</button>
+    </div>
+  </dialog>
+  <p class="cart-announcement" id="cart-announcement" aria-live="polite"></p>
 
   <main class="checkout-main">
     <div class="checkout-heading">
@@ -226,5 +265,30 @@
       <button class="checkout-button payment-submit" type="submit">Potvrdiť ukážkovú platbu</button>
     </form>
   </dialog>
+
+  <footer class="site-footer" id="kontakty">
+    <div class="footer-columns">
+      <section class="footer-column" aria-labelledby="footer-contact-title">
+        <h2 class="footer-heading" id="footer-contact-title">Kontakty</h2>
+        <a href="mailto:info@luxecosmetica.sk">info@luxecosmetica.sk</a>
+        <p>Kamennú predajňu nemáme.</p>
+      </section>
+      <section class="footer-column" aria-labelledby="footer-certificates-title">
+        <h2 class="footer-heading" id="footer-certificates-title">Certifikáty originality</h2>
+        <p>Informácie o pôvode a pravosti produktov vám radi poskytneme na vyžiadanie.</p>
+      </section>
+      <section class="footer-column" aria-labelledby="footer-social-title">
+        <h2 class="footer-heading" id="footer-social-title">Sociálne siete</h2>
+        <p>Novinky a inšpiráciu nájdete na našich sociálnych sieťach.</p>
+      </section>
+    </div>
+    <div class="footer-bottom">
+      <p>© <span id="current-year">2025</span> LUXE · Starostlivosť s citom pre detail.</p>
+      <nav class="footer-legal" aria-label="Právne informácie">
+        <button type="button" data-legal-topic="terms">VŠEOBECNÉ OBCHODNÉ PODMIENKY</button>
+        <button type="button" data-legal-topic="privacy">OCHRANA OSOBNÝCH ÚDAJOV</button>
+      </nav>
+    </div>
+  </footer>
 </body>
 </html>

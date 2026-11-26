@@ -3,6 +3,237 @@ document.documentElement.classList.add("js");
 const year = document.querySelector("#current-year");
 if (year) year.textContent = String(new Date().getFullYear());
 
+document.body.insertAdjacentHTML("beforeend", `
+  <dialog class="site-dialog" id="site-menu-dialog" aria-labelledby="site-menu-title">
+    <div class="site-dialog-header">
+      <div><p class="eyebrow">LUXE <span class="eyebrow-divider">/</span> Navigácia</p><h2 id="site-menu-title">Menu</h2></div>
+      <button class="icon-button" type="button" data-dialog-close aria-label="Zavrieť menu"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+    </div>
+    <nav class="site-menu-links" aria-label="Hlavná navigácia">
+      <a href="katalog.html">Katalóg</a>
+      <a href="index.html#recenzie">Recenzie zákazníkov</a>
+      <a href="index.html#o-spolocnosti">O spoločnosti</a>
+      <a href="index.html#kontakty">Kontakt</a>
+    </nav>
+  </dialog>
+  <dialog class="site-dialog" id="site-account-dialog" aria-labelledby="site-account-title">
+    <div class="site-dialog-header">
+      <div><p class="eyebrow">LUXE <span class="eyebrow-divider">/</span> Osobný priestor</p><h2 id="site-account-title">Váš účet</h2></div>
+      <button class="icon-button" type="button" data-dialog-close aria-label="Zavrieť účet"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+    </div>
+    <div class="site-dialog-tabs" role="group" aria-label="Účet">
+      <button type="button" data-account-mode="login" aria-pressed="true">Prihlásenie</button>
+      <button type="button" data-account-mode="register" aria-pressed="false">Registrácia</button>
+    </div>
+    <form class="site-account-form" id="site-account-form">
+      <label data-account-name-field hidden>Meno a priezvisko<input name="name" type="text" autocomplete="name"></label>
+      <label>E-mail<input name="email" type="email" autocomplete="email" required></label>
+      <label>Heslo<input name="password" type="password" autocomplete="current-password" minlength="8" required></label>
+      <p class="site-account-note">Ukážkový účet sa ukladá iba v tomto prehliadači. Heslo sa neukladá v čitateľnej podobe.</p>
+      <button class="checkout-button" type="submit" id="site-account-submit">Prihlásiť sa</button>
+    </form>
+    <section class="site-account-overview" id="site-account-overview" aria-live="polite" hidden>
+      <h3 id="site-account-name"></h3>
+      <p id="site-account-email"></p>
+      <p>Váš ukážkový účet a údaje zostávajú uložené v tomto prehliadači.</p>
+      <button class="continue-shopping-button" type="button" id="site-account-logout">Odhlásiť sa</button>
+    </section>
+    <p class="site-account-status" id="site-account-status" role="status" aria-live="polite" hidden></p>
+  </dialog>
+  <dialog class="site-dialog site-dialog--wide" id="legal-dialog" aria-labelledby="legal-title">
+    <div class="site-dialog-header">
+      <div><p class="eyebrow">LUXE <span class="eyebrow-divider">/</span> Informácie</p><h2 id="legal-title">Právne informácie</h2></div>
+      <button class="icon-button" type="button" data-dialog-close aria-label="Zavrieť právne informácie"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+    </div>
+    <div class="site-dialog-tabs" role="group" aria-label="Právny dokument">
+      <button type="button" data-legal-tab="terms" aria-pressed="true">Obchodné podmienky</button>
+      <button type="button" data-legal-tab="privacy" aria-pressed="false">Ochrana údajov</button>
+    </div>
+    <p class="legal-intro" id="legal-intro"></p>
+    <div class="legal-content" id="legal-content"></div>
+  </dialog>
+`);
+
+const menuDialog = document.querySelector("#site-menu-dialog");
+const menuTrigger = document.querySelector(".menu-trigger");
+const siteAccountDialog = document.querySelector("#site-account-dialog");
+const siteAccountTrigger = document.querySelector(".account-trigger");
+const siteAccountForm = document.querySelector("#site-account-form");
+const siteAccountTabs = [...document.querySelectorAll("[data-account-mode]")];
+const siteAccountNameField = document.querySelector("[data-account-name-field]");
+const siteAccountSubmit = document.querySelector("#site-account-submit");
+const siteAccountStatus = document.querySelector("#site-account-status");
+const siteAccountOverview = document.querySelector("#site-account-overview");
+const siteAccountLogout = document.querySelector("#site-account-logout");
+const legalDialog = document.querySelector("#legal-dialog");
+const legalTitle = document.querySelector("#legal-title");
+const legalIntro = document.querySelector("#legal-intro");
+const legalContent = document.querySelector("#legal-content");
+const legalTabs = [...document.querySelectorAll("[data-legal-tab]")];
+let activeAccountMode = "login";
+
+document.querySelectorAll("[data-dialog-close]").forEach((button) => {
+  button.addEventListener("click", () => button.closest("dialog")?.close());
+});
+
+if (menuTrigger && menuDialog) {
+  menuTrigger.addEventListener("click", () => menuDialog.showModal());
+  menuDialog.addEventListener("close", () => menuTrigger.setAttribute("aria-expanded", "false"));
+  menuTrigger.addEventListener("click", () => menuTrigger.setAttribute("aria-expanded", "true"));
+  menuDialog.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => menuDialog.close());
+  });
+}
+
+function readLocalAccount() {
+  try {
+    const account = JSON.parse(localStorage.getItem("luxe-account") || "null");
+    return account && typeof account.email === "string" ? account : null;
+  } catch {
+    return null;
+  }
+}
+
+function renderLocalAccount() {
+  if (!siteAccountForm || !siteAccountOverview) return;
+  const account = readLocalAccount();
+  const sessionEmail = localStorage.getItem("luxe-account-session");
+  const isSignedIn = account && account.email === sessionEmail;
+  siteAccountOverview.hidden = !isSignedIn;
+  siteAccountForm.hidden = Boolean(isSignedIn);
+  siteAccountTabs.forEach((tab) => { tab.hidden = Boolean(isSignedIn); });
+  siteAccountStatus.hidden = true;
+  if (isSignedIn) {
+    document.querySelector("#site-account-name").textContent = account.name || "Vitajte v LUXE";
+    document.querySelector("#site-account-email").textContent = account.email;
+  }
+}
+
+function setAccountMode(mode) {
+  activeAccountMode = mode;
+  siteAccountTabs.forEach((tab) => {
+    const selected = tab.dataset.accountMode === mode;
+    tab.setAttribute("aria-pressed", String(selected));
+  });
+  siteAccountNameField.hidden = mode !== "register";
+  siteAccountNameField.querySelector("input").required = mode === "register";
+  siteAccountSubmit.textContent = mode === "register" ? "Vytvoriť účet" : "Prihlásiť sa";
+  siteAccountForm.elements.namedItem("password").autocomplete = mode === "register" ? "new-password" : "current-password";
+  siteAccountStatus.hidden = true;
+}
+
+async function hashAccountPassword(password, salt) {
+  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(password), "PBKDF2", false, ["deriveBits"]);
+  const hash = await crypto.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt: Uint8Array.from(salt), iterations: 120000 }, key, 256);
+  return [...new Uint8Array(hash)].map((byte) => byte.toString(16).padStart(2, "0")).join("");
+}
+
+if (siteAccountTrigger && siteAccountDialog) {
+  siteAccountTrigger.addEventListener("click", () => {
+    renderLocalAccount();
+    siteAccountDialog.showModal();
+    siteAccountTrigger.setAttribute("aria-expanded", "true");
+  });
+  siteAccountDialog.addEventListener("close", () => siteAccountTrigger.setAttribute("aria-expanded", "false"));
+}
+
+siteAccountTabs.forEach((tab) => tab.addEventListener("click", () => setAccountMode(tab.dataset.accountMode)));
+
+siteAccountForm?.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const formData = new FormData(siteAccountForm);
+  const email = String(formData.get("email") || "").trim().toLocaleLowerCase("sk");
+  const password = String(formData.get("password") || "");
+  let account = readLocalAccount();
+
+  try {
+    if (activeAccountMode === "register") {
+      if (account?.email === email) {
+        throw new Error("Pre tento e-mail už existuje ukážkový účet. Prihláste sa.");
+      }
+      const salt = [...crypto.getRandomValues(new Uint8Array(16))];
+      account = {
+        name: String(formData.get("name") || "").trim(),
+        email,
+        salt,
+        passwordHash: await hashAccountPassword(password, salt)
+      };
+      localStorage.setItem("luxe-account", JSON.stringify(account));
+    } else {
+      if (!account || account.email !== email) {
+        throw new Error("Účet s týmto e-mailom sa v tomto prehliadači nenašiel.");
+      }
+      const submittedHash = await hashAccountPassword(password, account.salt);
+      if (submittedHash !== account.passwordHash) {
+        throw new Error("Heslo nesúhlasí.");
+      }
+    }
+    localStorage.setItem("luxe-account-session", email);
+    siteAccountForm.reset();
+    renderLocalAccount();
+  } catch (error) {
+    siteAccountStatus.textContent = error instanceof Error
+      ? error.message
+      : "Účet sa nepodarilo uložiť. Skontrolujte nastavenia prehliadača.";
+    siteAccountStatus.hidden = false;
+  }
+});
+
+siteAccountLogout?.addEventListener("click", () => {
+  localStorage.removeItem("luxe-account-session");
+  setAccountMode("login");
+  renderLocalAccount();
+});
+
+const legalDocuments = {
+  terms: {
+    title: "Všeobecné obchodné podmienky",
+    intro: "Informačný prehľad pre zákazníkov e-shopu LUXE. Pred spustením predaja treba doplniť identifikačné údaje predávajúceho a zosúladiť podmienky so skutočným spôsobom predaja.",
+    sections: [
+      ["Predávajúci a kontakt", "Predávajúcim je prevádzkovateľ e-shopu LUXE. Úplné obchodné meno, sídlo, IČO, zápis v registri a ďalšie povinné údaje treba doplniť pred prijímaním objednávok. Kontakt: info@luxecosmetica.sk."],
+      ["Objednávka a cena", "Informácie o produktoch a ich cenách sú uvedené pri jednotlivých produktoch. Objednávka sa odosiela po potvrdení zákazníkom; pred jej dokončením si skontrolujte obsah košíka, cenu a zvolenú dopravu. Prípadné zľavy a ich podmienky musia byť zobrazené zrozumiteľne."],
+      ["Platba a doručenie", "Dostupné spôsoby platby, cena dopravy a predpokladaný termín doručenia sa zobrazia v pokladni. Konkrétne možnosti a ceny treba pred spustením potvrdiť podľa zmlúv s dopravcami a platobnou bránou."],
+      ["Odstúpenie od zmluvy", "Spotrebiteľ môže pri nákupe na diaľku spravidla odstúpiť od zmluvy do 14 dní od prevzatia tovaru. Zákonné výnimky sa môžu vzťahovať napríklad na tovar v ochrannom obale, ktorý nie je vhodné vrátiť z hygienických dôvodov po jeho porušení. Podrobnosti a vzorový formulár treba doplniť podľa platných právnych predpisov."],
+      ["Reklamácie a zodpovednosť za vady", "Práva zo zodpovednosti za vady sa uplatňujú podľa platných právnych predpisov. Aktuálny postup reklamácie, adresa na vrátenie tovaru a lehoty vybavenia musia byť doplnené pred spustením e-shopu."]
+    ]
+  },
+  privacy: {
+    title: "Ochrana osobných údajov",
+    intro: "Tento e-shop je ukážková verzia. Pri účte sa údaje ukladajú iba v localStorage daného prehliadača; objednávkové údaje sa v tejto ukážke neposielajú na server.",
+    sections: [
+      ["Prevádzkovateľ", "Prevádzkovateľom je prevádzkovateľ e-shopu LUXE. Pred reálnou prevádzkou treba doplniť jeho úplné obchodné meno, adresu, IČO a kontaktný údaj pre otázky o ochrane osobných údajov."],
+      ["Aké údaje sa spracúvajú", "Lokálny ukážkový účet môže obsahovať meno, e-mail a odvodený kontrolný údaj hesla. Košík uchováva identifikátor produktu, názov, cenu a množstvo. Uložené objednávkové údaje v tomto prototype neodchádzajú z prehliadača."],
+      ["Účel a právny základ", "V reálnom e-shope sa údaje potrebné na objednávku spracúvajú na plnenie zmluvy a súvisiacich zákonných povinností. Údaje pre marketing možno použiť iba na príslušnom právnom základe, napríklad so súhlasom, ak je potrebný."],
+      ["Uchovávanie a práva", "Lehoty uchovávania závisia od účelu a zákonných povinností. Dotknutá osoba môže uplatniť právo na prístup, opravu, vymazanie, obmedzenie spracúvania, námietku alebo prenosnosť, ak sú splnené zákonné podmienky, a podať sťažnosť dozornému orgánu."],
+      ["Lokálne údaje a kontakt", "Údaje ukážkového účtu možno vymazať odhlásením účtu a odstránením údajov webu v nastaveniach prehliadača. Otázky k ochrane údajov: info@luxecosmetica.sk. Pred ostrým spustením treba tento text upraviť podľa skutočných procesov spracúvania."]
+    ]
+  }
+};
+
+function renderLegalDocument(topic) {
+  const legalDocument = legalDocuments[topic];
+  if (!legalDocument || !legalDialog) return;
+  legalTitle.textContent = legalDocument.title;
+  legalIntro.textContent = legalDocument.intro;
+  legalContent.replaceChildren();
+  legalDocument.sections.forEach(([heading, text]) => {
+    const sectionHeading = document.createElement("h3");
+    sectionHeading.textContent = heading;
+    const paragraph = document.createElement("p");
+    paragraph.textContent = text;
+    legalContent.append(sectionHeading, paragraph);
+  });
+  legalTabs.forEach((tab) => tab.setAttribute("aria-pressed", String(tab.dataset.legalTab === topic)));
+}
+
+document.querySelectorAll("[data-legal-topic]").forEach((button) => {
+  button.addEventListener("click", () => {
+    renderLegalDocument(button.dataset.legalTopic);
+    legalDialog.showModal();
+  });
+});
+legalTabs.forEach((tab) => tab.addEventListener("click", () => renderLegalDocument(tab.dataset.legalTab)));
+
 const searchForm = document.querySelector("#product-search");
 const searchInput = document.querySelector("#search-input");
 const productCards = [...document.querySelectorAll(".product-card")];

@@ -12,29 +12,31 @@
 </head>
 <body>
   <header class="site-header">
-    <a class="wordmark" href="#domov" aria-label="LUXE — úvod">LUXE</a>
-    <form class="search-form" id="product-search" role="search">
-      <label class="visually-hidden" for="search-input">Hľadať produkt</label>
-      <input id="search-input" name="q" type="search" placeholder="Hľadať produkt..." autocomplete="off">
-      <button class="icon-button search-submit" type="submit" aria-label="Hľadať">
-        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none">
-          <circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.5"/>
-          <path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-        </svg>
-      </button>
-    </form>
-    <nav class="header-actions" aria-label="Rýchla navigácia">
-      <a class="icon-button" href="#projekty" aria-label="Otvoriť katalóg" title="Katalóg">
+    <div class="header-start">
+      <button class="icon-button menu-trigger" type="button" aria-label="Otvoriť navigáciu" aria-haspopup="dialog" aria-controls="site-menu-dialog">
         <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none">
           <path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
         </svg>
-      </a>
-      <a class="icon-button" href="#o-mne" aria-label="Profil používateľa" title="Profil">
+      </button>
+      <form class="search-form" id="product-search" role="search">
+        <label class="visually-hidden" for="search-input">Hľadať produkt</label>
+        <input id="search-input" name="q" type="search" placeholder="Hľadať produkt..." autocomplete="off">
+        <button class="icon-button search-submit" type="submit" aria-label="Hľadať">
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none">
+            <circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.5"/>
+            <path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </form>
+    </div>
+    <a class="wordmark" href="index.html" aria-label="LUXE — hlavná stránka">LUXE</a>
+    <nav class="header-actions" aria-label="Používateľ a košík">
+      <button class="icon-button account-trigger" type="button" aria-label="Otvoriť účet" aria-haspopup="dialog" aria-controls="site-account-dialog">
         <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none">
           <circle cx="12" cy="8" r="3.5" stroke="currentColor" stroke-width="1.5"/>
           <path d="M4.5 20c.7-3.5 3.4-5.5 7.5-5.5s6.8 2 7.5 5.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
         </svg>
-      </a>
+      </button>
       <button class="icon-button cart-trigger" type="button" aria-label="Košík, 0 položiek" aria-haspopup="dialog" aria-expanded="false" aria-controls="cart-dialog">
         <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none">
           <path d="M3.5 4h2l2.2 11.1a2 2 0 0 0 2 1.6h8.5a2 2 0 0 0 1.9-1.4L22 8H7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -143,10 +145,19 @@
       <p class="search-results" id="search-results" role="status" aria-live="polite"></p>
     </section>
 
-    <section class="about" id="o-mne" aria-labelledby="about-title">
+    <section class="reviews section-wrap" id="recenzie" aria-labelledby="reviews-title">
+      <div class="reviews-heading">
+        <p class="eyebrow">02 <span class="eyebrow-divider">/</span> Skúsenosti s LUXE</p>
+        <h2 id="reviews-title">Recenzie zákazníkov<span class="period">.</span></h2>
+        <p>Priestor pre overené skúsenosti našich zákazníčok pripravujeme. Keďže zatiaľ nemáme zverejnené hodnotenia, nezobrazujeme vymyslené recenzie.</p>
+        <a class="text-link" href="katalog.html">Objaviť produkty <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
+    <section class="about" id="o-spolocnosti" aria-labelledby="about-title">
       <div class="about-inner section-wrap">
         <div class="about-aside" data-reveal>
-          <p class="eyebrow">02 <span class="eyebrow-divider">/</span> Filozofia LUXE</p>
+          <p class="eyebrow">03 <span class="eyebrow-divider">/</span> Filozofia LUXE</p>
           <span class="about-stamp" aria-hidden="true">L<br><span>·</span></span>
         </div>
         <div class="about-copy" data-reveal>
@@ -160,7 +171,7 @@
 
     <section class="contact section-wrap" id="kontakt" aria-labelledby="contact-title">
       <div class="contact-copy" data-reveal>
-        <p class="eyebrow">03 <span class="eyebrow-divider">/</span> Sme tu pre vás</p>
+        <p class="eyebrow">04 <span class="eyebrow-divider">/</span> Sme tu pre vás</p>
         <h2 id="contact-title">Otázky?<br><span>Radi vám pomôžeme.</span></h2>
       </div>
       <a class="contact-link" href="mailto:info@luxecosmetica.sk" data-reveal>
@@ -170,22 +181,29 @@
     </section>
   </main>
 
-  <footer class="site-footer home-footer">
-    <section class="footer-column" aria-labelledby="footer-contact-title">
-      <a class="wordmark" href="#domov" aria-label="LUXE — späť na začiatok">LUXE</a>
-      <h2 class="footer-heading" id="footer-contact-title">Kontakty</h2>
-      <a href="mailto:info@luxecosmetica.sk">info@luxecosmetica.sk</a>
-      <p>© <span id="current-year">2025</span> LUXE</p>
-    </section>
-    <section class="footer-column" aria-labelledby="footer-certificates-title">
-      <h2 class="footer-heading" id="footer-certificates-title">Certifikáty originality</h2>
-      <p>Informácie o pôvode a pravosti produktov vám radi poskytneme na vyžiadanie.</p>
-    </section>
-    <section class="footer-column" aria-labelledby="footer-social-title">
-      <h2 class="footer-heading" id="footer-social-title">Sociálne siete</h2>
-      <p>Novinky a inšpiráciu nájdete na našich sociálnych sieťach.</p>
-      <a class="back-to-top" href="#domov">Späť na začiatok <span aria-hidden="true">↑</span></a>
-    </section>
+  <footer class="site-footer" id="kontakty">
+    <div class="footer-columns">
+      <section class="footer-column" aria-labelledby="footer-contact-title">
+        <h2 class="footer-heading" id="footer-contact-title">Kontakty</h2>
+        <a href="mailto:info@luxecosmetica.sk">info@luxecosmetica.sk</a>
+        <p>Kamennú predajňu nemáme.</p>
+      </section>
+      <section class="footer-column" aria-labelledby="footer-certificates-title">
+        <h2 class="footer-heading" id="footer-certificates-title">Certifikáty originality</h2>
+        <p>Informácie o pôvode a pravosti produktov vám radi poskytneme na vyžiadanie.</p>
+      </section>
+      <section class="footer-column" aria-labelledby="footer-social-title">
+        <h2 class="footer-heading" id="footer-social-title">Sociálne siete</h2>
+        <p>Novinky a inšpiráciu nájdete na našich sociálnych sieťach.</p>
+      </section>
+    </div>
+    <div class="footer-bottom">
+      <p>© <span id="current-year">2025</span> LUXE · Starostlivosť s citom pre detail.</p>
+      <nav class="footer-legal" aria-label="Právne informácie">
+        <button type="button" data-legal-topic="terms">VŠEOBECNÉ OBCHODNÉ PODMIENKY</button>
+        <button type="button" data-legal-topic="privacy">OCHRANA OSOBNÝCH ÚDAJOV</button>
+      </nav>
+    </div>
   </footer>
 </body>
 </html>
