@@ -370,11 +370,24 @@ function filterProducts() {
 if (searchForm) {
   searchForm.addEventListener("submit", (event) => {
     event.preventDefault();
+    if (productCards.length === 0) {
+      const query = searchInput.value.trim();
+      window.location.href = query
+        ? `katalog.html?q=${encodeURIComponent(query)}`
+        : "katalog.html";
+      return;
+    }
     filterProducts();
   });
 }
 
 if (searchInput) searchInput.addEventListener("input", filterProducts);
+
+const initialSearchQuery = new URLSearchParams(window.location.search).get("q");
+if (searchInput && initialSearchQuery) {
+  searchInput.value = initialSearchQuery;
+  filterProducts();
+}
 
 const cart = new Map();
 const productVisuals = new Map(productCards.flatMap((card) => {

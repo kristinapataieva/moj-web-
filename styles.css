@@ -45,48 +45,46 @@ button:focus-visible {
   position: sticky;
   top: 0;
   z-index: 5;
-  display: grid;
+  display: flex;
   min-height: 86px;
-  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  gap: 2rem;
+  justify-content: space-between;
+  gap: 1.5rem;
   padding: 0 7.2%;
   background: var(--paper);
   border-bottom: 1px solid rgba(201, 197, 191, 0.6);
 }
 
-.header-start {
-  display: flex;
-  min-width: 0;
-  align-items: center;
-  gap: 1rem;
+.header-back {
+  padding-top: 0.45rem;
 }
 
-.header-start .search-form {
-  max-width: 300px;
+.header-back a {
+  color: var(--muted);
+  font-size: 8px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.header-back a:hover {
+  color: var(--ink);
+}
+
+.header-start {
+  display: flex;
+  flex: 0 0 40px;
+  align-items: center;
 }
 
 .site-header > .wordmark {
-  justify-self: center;
-}
-
-.site-header--product {
-  grid-template-columns: 1fr 1fr 1fr;
-}
-
-.site-header--product > .wordmark {
-  justify-self: center;
-}
-
-.site-header--product .header-actions {
-  justify-self: end;
+  flex: 0 0 auto;
 }
 
 .product-detail-page {
   width: min(1120px, 86%);
   min-height: 65vh;
   margin: 0 auto;
-  padding: 4.5rem 0 7rem;
+  padding: 2.5rem 0 7rem;
 }
 
 .product-detail-layout {
@@ -315,13 +313,16 @@ button:focus-visible {
 
 .search-form {
   position: relative;
-  width: 100%;
+  flex: 1 1 360px;
+  width: auto;
+  min-width: 170px;
+  max-width: 540px;
 }
 
 .search-form input {
   width: 100%;
   min-height: 42px;
-  padding: 0.65rem 3.25rem 0.65rem 1rem;
+  padding: 0.65rem 0.8rem 0.65rem 3.2rem;
   border: 1px solid var(--line);
   border-radius: 0;
   appearance: none;
@@ -377,7 +378,7 @@ button:focus-visible {
 .search-submit {
   position: absolute;
   top: 1px;
-  right: 1px;
+  left: 1px;
   width: 40px;
   height: 40px;
 }
@@ -595,6 +596,28 @@ button:focus-visible {
   margin-inline: auto;
 }
 
+.breadcrumbs {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding-top: 1rem;
+  color: var(--muted);
+  font-size: 8px;
+  letter-spacing: 0.12em;
+}
+
+.breadcrumbs a:hover {
+  color: var(--ink);
+}
+
+.breadcrumbs [aria-current="page"] {
+  color: var(--ink);
+}
+
+.product-breadcrumbs {
+  width: min(1120px, 86%);
+}
+
 .projects {
   padding-top: clamp(6rem, 11vw, 10rem);
   padding-bottom: clamp(6.5rem, 11vw, 10rem);
@@ -602,7 +625,7 @@ button:focus-visible {
 
 .catalog-page {
   min-height: calc(100svh - 191px);
-  padding-top: clamp(4rem, 8vw, 7rem);
+  padding-top: 2.5rem;
   padding-bottom: clamp(5rem, 9vw, 8rem);
 }
 
@@ -2027,13 +2050,12 @@ button:focus-visible {
 
 @media (max-width: 900px) {
   .site-header {
-    grid-template-columns: 1fr auto 1fr;
-    gap: 1.2rem;
+    gap: 1rem;
     padding-inline: 5%;
   }
 
-  .header-start .search-form {
-    max-width: 220px;
+  .search-form {
+    flex-basis: 210px;
   }
 
   .product-detail-layout {
@@ -2113,39 +2135,29 @@ button:focus-visible {
 
   .site-header {
     min-height: 0;
-    grid-template-columns: 1fr auto 1fr;
-    gap: 0.7rem 0.5rem;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.6rem;
     padding: 0.8rem 6%;
   }
 
   .header-start {
-    display: contents;
-  }
-
-  .header-start > .menu-trigger {
-    grid-column: 1;
-    grid-row: 1;
-    justify-self: start;
+    order: 1;
+    flex-basis: 36px;
   }
 
   .site-header > .wordmark {
-    grid-column: 2;
-    grid-row: 1;
+    order: 2;
   }
 
   .site-header > .header-actions {
-    grid-column: 3;
-    grid-row: 1;
+    order: 3;
   }
 
-  .site-header--product {
-    grid-template-columns: 1fr auto 1fr;
-    gap: 0.4rem;
-    padding-inline: 5%;
-  }
-
-  .site-header--product .back-link {
-    font-size: 8px;
+  .site-header > .search-form {
+    order: 4;
+    flex: 1 0 100%;
+    max-width: none;
   }
 
   .product-detail-page {
@@ -2214,16 +2226,6 @@ button:focus-visible {
     height: 60px;
   }
 
-  .search-form {
-    grid-column: 1 / -1;
-    grid-row: 2;
-  }
-
-  .header-start .search-form {
-    width: 100%;
-    max-width: none;
-  }
-
   .header-actions {
     gap: 0.1rem;
   }
@@ -2240,6 +2242,20 @@ button:focus-visible {
 
   .search-form input {
     min-height: 40px;
+  }
+
+  .search-submit {
+    height: 38px;
+  }
+
+  .breadcrumbs {
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    padding-top: 0.75rem;
+  }
+
+  .product-breadcrumbs {
+    width: 88%;
   }
 
   .cart-dialog {
