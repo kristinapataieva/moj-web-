@@ -2054,10 +2054,10 @@ button:focus-visible {
 }
 
 .footer-columns {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  display: grid !important;
+  grid-template-columns: repeat(3, 1fr) !important;
   align-items: start;
-  gap: 32px;
+  gap: 40px !important;
   padding-bottom: 2.4rem;
 }
 
@@ -2087,6 +2087,21 @@ button:focus-visible {
   text-underline-offset: 3px;
 }
 
+.footer-social-icons {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-top: 0.25rem;
+  color: var(--ink);
+}
+
+.footer-social-icons svg {
+  display: block;
+  width: 22px;
+  height: 22px;
+  flex: 0 0 22px;
+}
+
 .site-footer p {
   margin: 0;
   color: var(--muted);
@@ -2101,6 +2116,10 @@ button:focus-visible {
   justify-content: space-between;
   gap: 1.5rem;
   border-top: 1px solid var(--line);
+}
+
+.footer-bottom > p {
+  text-align: left !important;
 }
 
 .footer-legal {
@@ -2488,8 +2507,8 @@ button:focus-visible {
   }
 
   .footer-columns {
-    grid-template-columns: 1fr;
-    gap: 1.8rem;
+    grid-template-columns: 1fr !important;
+    gap: 1.8rem !important;
     padding-bottom: 1.8rem;
   }
 
