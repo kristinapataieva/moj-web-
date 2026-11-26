@@ -3,6 +3,9 @@ document.documentElement.classList.add("js");
 const year = document.querySelector("#current-year");
 if (year) year.textContent = String(new Date().getFullYear());
 
+const isHomePage = location.pathname.endsWith("/") || location.pathname.endsWith("/index.html");
+const homeSectionLink = (sectionId) => `${isHomePage ? "" : "index.html"}#${sectionId}`;
+
 document.body.insertAdjacentHTML("beforeend", `
   <dialog class="site-dialog" id="site-menu-dialog" aria-labelledby="site-menu-title">
     <div class="site-dialog-header">
@@ -11,9 +14,9 @@ document.body.insertAdjacentHTML("beforeend", `
     </div>
     <nav class="site-menu-links" aria-label="Hlavná navigácia">
       <a href="katalog.html">Katalóg</a>
-      <a href="index.html#recenzie">Recenzie zákazníkov</a>
-      <a href="index.html#o-spolocnosti">O spoločnosti</a>
-      <a href="index.html#kontakty">Kontakt</a>
+      <a href="${homeSectionLink("o-spolocnosti")}">O spoločnosti</a>
+      <a href="${homeSectionLink("recenzie")}">Recenzie zákazníkov</a>
+      <a href="#kontakty">Kontakt</a>
     </nav>
   </dialog>
   <dialog class="site-dialog" id="site-account-dialog" aria-labelledby="site-account-title">
@@ -77,9 +80,14 @@ document.querySelectorAll("[data-dialog-close]").forEach((button) => {
 });
 
 if (menuTrigger && menuDialog) {
-  menuTrigger.addEventListener("click", () => menuDialog.showModal());
+  menuTrigger.addEventListener("click", () => {
+    menuDialog.showModal();
+    menuTrigger.setAttribute("aria-expanded", "true");
+  });
   menuDialog.addEventListener("close", () => menuTrigger.setAttribute("aria-expanded", "false"));
-  menuTrigger.addEventListener("click", () => menuTrigger.setAttribute("aria-expanded", "true"));
+  menuDialog.addEventListener("click", (event) => {
+    if (event.target === menuDialog) menuDialog.close();
+  });
   menuDialog.querySelectorAll("a").forEach((link) => {
     link.addEventListener("click", () => menuDialog.close());
   });
@@ -229,6 +237,15 @@ function renderLegalDocument(topic) {
 document.querySelectorAll("[data-legal-topic]").forEach((button) => {
   button.addEventListener("click", () => {
     renderLegalDocument(button.dataset.legalTopic);
+    legalDialog.showModal();
+  });
+});
+document.querySelectorAll(".luxe-footer-links a").forEach((link) => {
+  link.addEventListener("click", (event) => {
+    const topic = link.hash === "#vop" ? "terms" : link.hash === "#gdpr" ? "privacy" : null;
+    if (!topic) return;
+    event.preventDefault();
+    renderLegalDocument(topic);
     legalDialog.showModal();
   });
 });
