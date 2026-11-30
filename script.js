@@ -470,7 +470,7 @@ const productDetails = {
     categoryKey: "oci",
     size: "9 g",
     price: 89,
-    images: [],
+    images: ["img/produkt/продукты/images-2.jpeg"],
     description: "Štvorica harmonicky zladených očných tieňov s hodvábnou textúrou na jemné denné aj sofistikované večerné líčenie."
   },
   "chanel-ombre-premiere-laque": {
