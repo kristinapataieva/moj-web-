@@ -428,7 +428,7 @@ const productDetails = {
     categoryKey: "plet",
     size: "30 ml",
     price: 104,
-    images: [],
+    images: ["img/produkt/продукты/prd-front-74312-2000x2000.jpg.avif"],
     description: "Ľahký pleťový olej spája silu medu a materskej kašičky, rýchlo sa vstrebáva a zanecháva pleť vyplnenú a hebkú."
   },
   "shiseido-sun-protector": {
@@ -438,7 +438,7 @@ const productDetails = {
     categoryKey: "plet",
     size: "50 ml",
     price: 49,
-    images: [],
+    images: ["img/produkt/продукты/prd-front-73234-2000x2000.jpg.avif"],
     description: "Ochranný krém s SPF50+ vytvára neviditeľný štít proti UV žiareniu a zároveň udržiava pleť hydratovanú počas celého dňa."
   },
   "ysl-lash-clash": {
