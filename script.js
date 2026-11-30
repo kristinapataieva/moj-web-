@@ -418,7 +418,7 @@ const productDetails = {
     categoryKey: "plet",
     size: "30 ml",
     price: 98,
-    images: ["img/produkt/продукты/qIxqVR1185792-0-global.jpg.avif"],
+    images: ["img/produkt/продукты/ELY261_in_xl.jpg"],
     description: "Sérum posilňuje kožnú bariéru, zjednocuje textúru pleti a navracia jej zdravý jas a pružnosť."
   },
   "guerlain-abeille-royale-oil": {
