@@ -671,7 +671,7 @@ const homeFeaturedProducts = [
   "dior-diorshow-brow-styler"
 ];
 
-function createProductImage(product, imageSource = product.images[0]) {
+function createProductImage(product, imageSource = product.images[0], productId = "") {
   const visual = document.createElement("div");
   visual.className = "product-visual product-image-visual";
   visual.setAttribute("aria-label", `Fotografia produktu ${product.name}`);
@@ -684,6 +684,9 @@ function createProductImage(product, imageSource = product.images[0]) {
   if (!imageSource) return visual;
 
   const image = document.createElement("img");
+  if (productId === "estee-lauder-anr") {
+    image.classList.add("product-image-estee-lauder-anr");
+  }
   image.alt = `Produkt ${product.name}`;
   image.loading = "lazy";
   image.decoding = "async";
@@ -707,7 +710,7 @@ function createProductCard(productId) {
   visualLink.className = "product-visual-link";
   visualLink.href = `produkt.html?id=${encodeURIComponent(productId)}`;
   visualLink.setAttribute("aria-label", `Zobraziť detail produktu ${product.name}`);
-  visualLink.append(createProductImage(product));
+  visualLink.append(createProductImage(product, product.images[0], productId));
 
   const info = document.createElement("div");
   info.className = "product-info";

@@ -1382,9 +1382,9 @@ button:focus-visible {
   mix-blend-mode: multiply;
 }
 
-.product-card[data-product-id="estee-lauder-anr"] .product-image-visual img {
-  padding: 22px;
-  transform: translateY(-3px);
+.product-card .product-image-estee-lauder-anr {
+  transform: translateY(-6px) scale(0.86);
+  transform-origin: center center;
 }
 
 .product-image-placeholder {
