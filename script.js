@@ -394,7 +394,7 @@ const productDetails = {
     categoryKey: "plet",
     size: "30 ml",
     price: 92,
-    images: ["img/el_anr_1.jpg", "img/el_anr_2.jpg", "img/el_anr_3.jpg"],
+    images: ["img/produkt/продукты/mpgiqxyxywcr.png.jpeg"],
     description: "Nočné regeneračné sérum pomáha vyhladzovať jemné linky, podporuje obnovu pleti a zanecháva ju žiarivú a oddýchnutú."
   },
   "la-mer-soft-cream": {
@@ -404,7 +404,10 @@ const productDetails = {
     categoryKey: "plet",
     size: "30 ml",
     price: 195,
-    images: ["img/lamer_cream_1.jpg", "img/lamer_cream_2.jpg", "img/lamer_cream_3.jpg"],
+    images: [
+      "img/produkt/продукты/i-061400-the-moisturizing-soft-cream-15ml-1-940.webp",
+      "img/produkt/продукты/lm_prod_104371_EMEA_4x5_1.png.avif"
+    ],
     description: "Luxusný hydratačný krém s hodvábnou textúrou intenzívne vyživuje pokožku, posilňuje jej bariéru a dodáva jej jemnosť."
   },
   "lancome-genifique": {
@@ -414,7 +417,7 @@ const productDetails = {
     categoryKey: "plet",
     size: "30 ml",
     price: 98,
-    images: ["img/lancome_genifique_1.jpg", "img/lancome_genifique_2.jpg", "img/lancome_genifique_3.jpg"],
+    images: [],
     description: "Sérum posilňuje kožnú bariéru, zjednocuje textúru pleti a navracia jej zdravý jas a pružnosť."
   },
   "guerlain-abeille-royale-oil": {
@@ -424,7 +427,7 @@ const productDetails = {
     categoryKey: "plet",
     size: "30 ml",
     price: 104,
-    images: ["img/guerlain_oil_1.jpg", "img/guerlain_oil_2.jpg", "img/guerlain_oil_3.jpg"],
+    images: [],
     description: "Ľahký pleťový olej spája silu medu a materskej kašičky, rýchlo sa vstrebáva a zanecháva pleť vyplnenú a hebkú."
   },
   "shiseido-sun-protector": {
@@ -434,7 +437,7 @@ const productDetails = {
     categoryKey: "plet",
     size: "50 ml",
     price: 49,
-    images: ["img/shiseido_sun_1.jpg", "img/shiseido_sun_2.jpg", "img/shiseido_sun_3.jpg"],
+    images: [],
     description: "Ochranný krém s SPF50+ vytvára neviditeľný štít proti UV žiareniu a zároveň udržiava pleť hydratovanú počas celého dňa."
   },
   "ysl-lash-clash": {
@@ -444,7 +447,10 @@ const productDetails = {
     categoryKey: "oci",
     size: "9 ml",
     price: 39,
-    images: ["img/ysl_lash_1.jpg", "img/ysl_lash_2.jpg", "img/ysl_lash_3.jpg"],
+    images: [
+      "img/produkt/продукты/lash-clash-extreme-volume___230303.jpg.webp",
+      "img/produkt/продукты/lash-clash-extreme-volume___260106.jpg.webp"
+    ],
     description: "Luxusná riasenka dodáva mihalniciam výrazný objem, intenzívnu čiernu farbu a dramatický pohľad bez zaťaženia."
   },
   "dior-diorshow-liner": {
@@ -454,7 +460,7 @@ const productDetails = {
     categoryKey: "oci",
     size: "0,55 ml",
     price: 38,
-    images: ["img/dior_liner_1.jpg", "img/dior_liner_2.jpg", "img/dior_liner_3.jpg"],
+    images: ["img/produkt/продукты/Y0000006_E000000248_E01_ZHC.jpg.webp"],
     description: "Precízna tekutá očná linka s flexibilným hrotom umožňuje nakresliť dokonalú líniu s dlhotrvajúcim efektom."
   },
   "tom-ford-eye-color-quad": {
@@ -464,7 +470,7 @@ const productDetails = {
     categoryKey: "oci",
     size: "9 g",
     price: 89,
-    images: ["img/tf_quad_1.jpg", "img/tf_quad_2.jpg", "img/tf_quad_3.jpg"],
+    images: [],
     description: "Štvorica harmonicky zladených očných tieňov s hodvábnou textúrou na jemné denné aj sofistikované večerné líčenie."
   },
   "chanel-ombre-premiere-laque": {
@@ -474,7 +480,7 @@ const productDetails = {
     categoryKey: "oci",
     size: "6 ml",
     price: 41,
-    images: ["img/chanel_shadow_1.jpg", "img/chanel_shadow_2.jpg", "img/chanel_shadow_3.jpg"],
+    images: ["img/produkt/продукты/118397-2.jpg"],
     description: "Tekutý očný tieň s jemným metalickým leskom sa ľahko nanáša a drží na viečku po celý deň bez zlievania."
   },
   "lancome-hypnose-drama": {
@@ -484,7 +490,7 @@ const productDetails = {
     categoryKey: "oci",
     size: "6,5 ml",
     price: 37,
-    images: ["img/lancome_hypnose_1.jpg", "img/lancome_hypnose_2.jpg", "img/lancome_hypnose_3.jpg"],
+    images: ["img/produkt/продукты/lancome-hypnose-drama-laohyd011.jpg.avif"],
     description: "Riasenka okamžite zahusťuje a natáča mihalnice od korienkov po končeky pre elegantný a otvorený pohľad."
   },
   "armani-luminous-silk": {
@@ -494,7 +500,7 @@ const productDetails = {
     categoryKey: "tvar",
     size: "30 ml",
     price: 62,
-    images: ["img/armani_silk_1.jpg", "img/armani_silk_2.jpg", "img/armani_silk_3.jpg"],
+    images: ["img/produkt/продукты/5e92129b-e5c6-5275-b679-7ba9f7c9e401.jpg"],
     description: "Ikonický tekutý make-up zjednocuje tón pleti, vyhladzuje ju a vytvára prirodzene žiarivý hodvábny finiš."
   },
   "dior-forever-concealer": {
@@ -504,7 +510,7 @@ const productDetails = {
     categoryKey: "tvar",
     size: "11 ml",
     price: 44,
-    images: ["img/dior_concealer_1.jpg", "img/dior_concealer_2.jpg", "img/dior_concealer_3.jpg"],
+    images: ["img/produkt/продукты/109915859.webp"],
     description: "Vysoko krycí krémový korektor spoľahlivo prekrýva nedokonalosti aj kruhy pod očami a hydratuje pleť bez usadzovania v linkách."
   },
   "chanel-joues-contraste": {
@@ -514,7 +520,7 @@ const productDetails = {
     categoryKey: "tvar",
     size: "4 g",
     price: 52,
-    images: ["img/chanel_blush_1.jpg", "img/chanel_blush_2.jpg", "img/chanel_blush_3.jpg"],
+    images: ["img/produkt/продукты/11292380202-1.jpg"],
     description: "Jemne mletá púdrová lícenka dodáva lícam zdravý svieži nádych a prirodzene splýva s pokožkou."
   },
   "givenchy-prisme-libre": {
@@ -524,7 +530,7 @@ const productDetails = {
     categoryKey: "tvar",
     size: "4 × 3 g",
     price: 58,
-    images: ["img/givenchy_powder_1.jpg", "img/givenchy_powder_2.jpg", "img/givenchy_powder_3.jpg"],
+    images: [],
     description: "Štvorfarebný sypký púder zmatňuje pleť, fixuje líčenie a opticky zjemňuje textúru pokožky pre zamatový vzhľad."
   },
   "guerlain-terracotta-light": {
@@ -534,7 +540,7 @@ const productDetails = {
     categoryKey: "tvar",
     size: "10 g",
     price: 56,
-    images: ["img/guerlain_bronzer_1.jpg", "img/guerlain_bronzer_2.jpg", "img/guerlain_bronzer_3.jpg"],
+    images: ["img/produkt/продукты/s2510287-main-zoom.jpg.webp"],
     description: "Legendárny bronzer dodáva pleti prirodzený slnkom pobozkaný tón a jemne zvýrazňuje kontúry tváre."
   },
   "dior-addict-lip-glow-oil": {
@@ -544,7 +550,7 @@ const productDetails = {
     categoryKey: "pery",
     size: "6 ml",
     price: 44,
-    images: ["img/dior_lip_oil_1.jpg", "img/dior_lip_oil_2.jpg", "img/dior_lip_oil_3.jpg"],
+    images: ["img/produkt/продукты/Y0000163_E000001060_E01_GHC.jpg.webp"],
     description: "Vyživujúci olej na pery zvýrazňuje ich prirodzený odtieň, dodáva zrkadlový lesk a chráni pery pred vysušením."
   },
   "chanel-rouge-allure-velvet": {
@@ -554,7 +560,7 @@ const productDetails = {
     categoryKey: "pery",
     size: "3,5 g",
     price: 48,
-    images: ["img/chanel_velvet_1.jpg", "img/chanel_velvet_2.jpg", "img/chanel_velvet_3.jpg"],
+    images: [],
     description: "Zamatovo matný rúž s intenzívnym pigmentom zanecháva pery hebké, vláčne a elegantne zvýraznené."
   },
   "ysl-loveshine-candy-glaze": {
@@ -564,7 +570,7 @@ const productDetails = {
     categoryKey: "pery",
     size: "3,2 g",
     price: 43,
-    images: ["img/ysl_glaze_1.jpg", "img/ysl_glaze_2.jpg", "img/ysl_glaze_3.jpg"],
+    images: ["img/produkt/продукты/4936968817847.jpg.webp"],
     description: "Lesklý balzamový rúž spája sýtu farbu a ošetrujúce zloženie pre šťavnatý a plný vzhľad pier."
   },
   "tom-ford-lip-color": {
@@ -574,7 +580,7 @@ const productDetails = {
     categoryKey: "pery",
     size: "3,3 g",
     price: 62,
-    images: ["img/tf_lipstick_1.jpg", "img/tf_lipstick_2.jpg", "img/tf_lipstick_3.jpg"],
+    images: ["img/produkt/продукты/main.thgimages.com.webp"],
     description: "Luxusný rúž so saténovo matným finišom ponúka vysoké krytie jedným ťahom a komfortné celodenné nosenie."
   },
   "sisley-nutritive-lip-balm": {
@@ -584,7 +590,7 @@ const productDetails = {
     categoryKey: "pery",
     size: "9 g",
     price: 68,
-    images: ["img/sisley_balm_1.jpg", "img/sisley_balm_2.jpg", "img/sisley_balm_3.jpg"],
+    images: ["img/produkt/продукты/UK200036530_SISLEY.jpg"],
     description: "Intenzívny regeneračný balzam okamžite upokojuje suché pery, vyhladzuje ich a obnovuje ich prirodzenú jemnosť."
   },
   "dior-diorshow-brow-styler": {
@@ -594,7 +600,7 @@ const productDetails = {
     categoryKey: "obocie",
     size: "0,09 g",
     price: 33,
-    images: ["img/dior_brow_1.jpg", "img/dior_brow_2.jpg", "img/dior_brow_3.jpg"],
+    images: ["img/produkt/продукты/188934-2.jpg"],
     description: "Ultratenká vysúvacia ceruzka umožňuje precízne dokresliť jednotlivé chĺpky a vytvarovať prirodzene upravené obočie."
   },
   "hourglass-arch-brow-gel": {
@@ -604,7 +610,7 @@ const productDetails = {
     categoryKey: "obocie",
     size: "3 ml",
     price: 36,
-    images: ["img/hourglass_brow_1.jpg", "img/hourglass_brow_2.jpg", "img/hourglass_brow_3.jpg"],
+    images: ["img/produkt/продукты/51HXz7iIUbL._AC_UF1000,1000_QL80_.jpg"],
     description: "Tónovaný gél s mikrovláknami dodáva obočiu plnosť, jemne ho zafarbí a spoľahlivo fixuje počas celého dňa."
   },
   "chanel-stylo-sourcils": {
@@ -614,7 +620,7 @@ const productDetails = {
     categoryKey: "obocie",
     size: "0,27 g",
     price: 42,
-    images: ["img/chanel_brow_1.jpg", "img/chanel_brow_2.jpg", "img/chanel_brow_3.jpg"],
+    images: [],
     description: "Vodoodolná ceruzka so skoseným hrotom a kefkou na definovanie tvaru a vyplnenie obočia bez rozmazávania."
   },
   "ysl-couture-brow-gel": {
@@ -624,7 +630,7 @@ const productDetails = {
     categoryKey: "obocie",
     size: "7,7 ml",
     price: 35,
-    images: ["img/ysl_brow_1.jpg", "img/ysl_brow_2.jpg", "img/ysl_brow_3.jpg"],
+    images: ["img/produkt/продукты/couture-brow___171108.jpg"],
     description: "Fixačný gél skrotí nepoddajné chĺpky, dodá im jemný lesk a udrží upravený tvar obočia bez pocitu stvrdnutia."
   },
   "givenchy-mister-brow-groom": {
@@ -634,7 +640,7 @@ const productDetails = {
     categoryKey: "obocie",
     size: "5,5 ml",
     price: 31,
-    images: ["img/givenchy_brow_1.jpg", "img/givenchy_brow_2.jpg", "img/givenchy_brow_3.jpg"],
+    images: ["img/produkt/продукты/zl1sshnxpr27.jpg"],
     description: "Priehľadný fixačný gél s nelepivou textúrou upraví obočie do prirodzeného alebo laminovaného tvaru na celý deň."
   }
 };
@@ -660,6 +666,8 @@ function createProductImage(product, imageSource = product.images[0]) {
   placeholder.textContent = product.brand;
   placeholder.setAttribute("aria-hidden", "true");
   visual.append(placeholder);
+
+  if (!imageSource) return visual;
 
   const image = document.createElement("img");
   image.alt = `Produkt ${product.name}`;

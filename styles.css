@@ -173,6 +173,10 @@ button:focus-visible {
   aspect-ratio: auto;
 }
 
+.product-gallery-thumb .product-image-visual img {
+  padding: 0.25rem;
+}
+
 .product-gallery-thumb[data-gallery-target="detail"] .product-bottle,
 .product-gallery-thumb[data-gallery-target="detail"] .cream-jar {
   transform: none;
@@ -1400,6 +1404,11 @@ button:focus-visible {
   font-family: var(--sans);
   font-size: 0.38rem;
   letter-spacing: 0;
+}
+
+.cart-item-thumbnail .product-image-visual img,
+.checkout-item-thumbnail .product-image-visual img {
+  padding: 0.25rem;
 }
 
 .visual-serum {
