@@ -93,6 +93,113 @@ if (menuTrigger && menuDialog) {
   });
 }
 
+const reviewForm = document.querySelector("#review-form");
+const allReviewsList = document.querySelector("#all-reviews-list");
+const reviewFormStatus = document.querySelector("#review-form-status");
+
+if (reviewForm && allReviewsList && reviewFormStatus) {
+  const reviewStorageKey = "luxe-reviews";
+  const reviewProducts = new Map([
+    ["glow-serum", "Rozjasňujúce sérum"],
+    ["daily-cream", "Hydratačný krém"],
+    ["calming-oil", "Čistiaci pleťový olej"],
+    ["night-cream", "Nočný regeneračný krém"],
+    ["hydra-tonic", "Hydratačné tonikum"],
+    ["lip-balm", "Vyživujúci balzam na pery"],
+    ["body-butter", "Telové maslo"],
+    ["clear-mask", "Čistiaca pleťová maska"]
+  ]);
+  const sampleReviews = [
+    { name: "Anna K.", product: "glow-serum", rating: 5, text: "Sérum sa rýchlo vstrebáva a pleť po ňom pôsobí sviežo. Príjemný krok v rannej rutine." },
+    { name: "Lucia M.", product: "daily-cream", rating: 5, text: "Krém má ľahkú textúru, dobre sa rozotiera a pokožka zostáva hydratovaná počas celého dňa." },
+    { name: "Petra S.", product: "calming-oil", rating: 5, text: "Olej jemne odlíči aj vodeodolný make-up a po opláchnutí pleť nepne." },
+    { name: "Jana V.", product: "night-cream", rating: 4, text: "Výživný nočný krém sa príjemne nanáša a ráno je pleť jemná na dotyk." },
+    { name: "Miriam T.", product: "hydra-tonic", rating: 5, text: "Ľahké tonikum pleť osvieži a dobre pripraví na ďalšie kroky starostlivosti." },
+    { name: "Eva R.", product: "lip-balm", rating: 4, text: "Balzam pery zjemní a nezanecháva nepríjemne ťažký pocit." }
+  ];
+
+  function readSavedReviews() {
+    try {
+      const savedReviews = JSON.parse(localStorage.getItem(reviewStorageKey) || "[]");
+      if (!Array.isArray(savedReviews)) return [];
+      return savedReviews.filter((review) => review
+        && typeof review.name === "string"
+        && review.name.trim()
+        && reviewProducts.has(review.product)
+        && Number.isInteger(review.rating)
+        && review.rating >= 1
+        && review.rating <= 5
+        && typeof review.text === "string"
+        && review.text.trim());
+    } catch {
+      return [];
+    }
+  }
+
+  function createReviewCard(review, isSample = false) {
+    const card = document.createElement("figure");
+    card.className = "review-card";
+
+    const label = document.createElement("p");
+    label.className = "review-sample-label";
+    label.textContent = isSample ? "Ukážková recenzia" : "Recenzia zákazníka";
+
+    const rating = document.createElement("span");
+    rating.className = "review-rating";
+    rating.setAttribute("role", "img");
+    rating.setAttribute("aria-label", `Hodnotenie: ${review.rating} z 5`);
+    rating.textContent = `${"★".repeat(review.rating)}${"☆".repeat(5 - review.rating)}`;
+
+    const text = document.createElement("blockquote");
+    text.textContent = `„${review.text}“`;
+
+    const author = document.createElement("figcaption");
+    author.textContent = `${review.name} · ${reviewProducts.get(review.product)}`;
+
+    card.append(label, rating, text, author);
+    return card;
+  }
+
+  function renderReviews() {
+    allReviewsList.replaceChildren();
+    readSavedReviews().forEach((review) => allReviewsList.append(createReviewCard(review)));
+    sampleReviews.forEach((review) => allReviewsList.append(createReviewCard(review, true)));
+  }
+
+  reviewForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const formData = new FormData(reviewForm);
+    const review = {
+      name: String(formData.get("name") || "").trim(),
+      product: String(formData.get("product") || ""),
+      rating: Number(formData.get("rating")),
+      text: String(formData.get("text") || "").trim()
+    };
+
+    if (!review.name || !reviewProducts.has(review.product) || !Number.isInteger(review.rating) || review.rating < 1 || review.rating > 5 || !review.text) {
+      reviewFormStatus.textContent = "Skontrolujte vyplnenie všetkých polí a vyberte hodnotenie od 1 do 5.";
+      return;
+    }
+
+    const savedReviews = readSavedReviews();
+    savedReviews.unshift(review);
+    try {
+      localStorage.setItem(reviewStorageKey, JSON.stringify(savedReviews));
+      renderReviews();
+      reviewForm.reset();
+      reviewFormStatus.textContent = "Ďakujeme, vaša recenzia bola pridaná.";
+    } catch {
+      reviewFormStatus.textContent = "Recenziu sa nepodarilo uložiť v tomto prehliadači.";
+    }
+  });
+
+  window.addEventListener("storage", (event) => {
+    if (event.key === reviewStorageKey) renderReviews();
+  });
+
+  renderReviews();
+}
+
 function readLocalAccount() {
   try {
     const account = JSON.parse(localStorage.getItem("luxe-account") || "null");
