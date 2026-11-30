@@ -418,7 +418,19 @@ const productDetails = {
     categoryKey: "plet",
     size: "30 ml",
     price: 98,
-    images: ["img/produkt/продукты/ELY261_in_xl.jpg"],
+    images: ["img/produkt/продукты/qIxqVR1185792-0-global.jpg.avif"],
+    variants: [
+      {
+        size: "30 ml",
+        price: 98,
+        images: ["img/produkt/продукты/qIxqVR1185792-0-global.jpg.avif"]
+      },
+      {
+        size: "50 ml",
+        price: 149,
+        images: ["img/produkt/продукты/qIxqVR1185792-0-global.jpg.avif"]
+      }
+    ],
     description: "Sérum posilňuje kožnú bariéru, zjednocuje textúru pleti a navracia jej zdravý jas a pružnosť."
   },
   "guerlain-abeille-royale-oil": {
@@ -740,6 +752,7 @@ function createProductCard(productId) {
   addButton.dataset.productId = productId;
   addButton.dataset.productName = product.name;
   addButton.dataset.productPrice = String(product.price);
+  addButton.dataset.productSize = product.size;
   addButton.setAttribute("aria-label", `Pridať ${product.name} do košíka`);
   addButton.append(document.createTextNode("Pridať do košíka "), Object.assign(document.createElement("span"), { textContent: "+" }));
   addButton.lastElementChild.setAttribute("aria-hidden", "true");
@@ -848,12 +861,16 @@ if (searchInput && initialSearchQuery) {
 filterProducts();
 
 const cart = new Map();
-const productSizes = new Map(Object.entries(productDetails).map(([id, product]) => [id, product.size]));
 try {
   const savedCart = JSON.parse(localStorage.getItem("luxe-cart") || "[]");
   savedCart.forEach((item) => {
     if (item.id && item.name && Number.isFinite(item.price) && Number.isFinite(item.quantity) && item.quantity > 0) {
-      cart.set(item.id, {
+      const productId = item.productId || item.id;
+      const size = item.size || productDetails[productId]?.size || "";
+      const cartKey = item.productId ? item.id : `${productId}::${size}`;
+      cart.set(cartKey, {
+        productId,
+        size,
         name: item.name,
         price: item.price,
         quantity: item.quantity
@@ -930,8 +947,6 @@ function renderProductDetail() {
   document.title = `LUXE — ${product.name}`;
   document.querySelector("#detail-name").textContent = product.name;
   document.querySelector("#detail-category").textContent = `${product.category} · ${product.brand}`;
-  document.querySelector("#detail-size").textContent = product.size;
-  document.querySelector("#detail-price").textContent = currency.format(product.price);
   document.querySelector("#detail-description").textContent = product.description;
   document.querySelector("#detail-effects").textContent = product.description;
   document.querySelector("#detail-inci").textContent = "Úplné zloženie (INCI) nájdete na obale produktu.";
@@ -940,34 +955,62 @@ function renderProductDetail() {
   const addButton = document.querySelector("#detail-add-to-cart");
   addButton.dataset.productId = productId;
   addButton.dataset.productName = product.name;
-  addButton.dataset.productPrice = String(product.price);
   addButton.setAttribute("aria-label", `Pridať ${product.name} do košíka`);
 
   const gallery = document.querySelector("#product-gallery");
   const mainImage = document.querySelector("#product-gallery-main");
+  const variantSelect = document.querySelector("#detail-variant");
+  const variants = product.variants || [{
+    size: product.size,
+    price: product.price,
+    images: product.images
+  }];
+  variantSelect.replaceChildren(...variants.map((variant, index) => {
+    const option = document.createElement("option");
+    option.value = String(index);
+    option.textContent = variant.size;
+    return option;
+  }));
+  variantSelect.disabled = variants.length < 2;
+
+  let activeImages = product.images;
   function showView(imageIndex) {
-    mainImage.replaceChildren(createProductImage(product, product.images[imageIndex]));
+    mainImage.replaceChildren(createProductImage(product, activeImages[imageIndex]));
     mainImage.dataset.galleryView = String(imageIndex);
     gallery.querySelectorAll("[data-gallery-target]").forEach((button) => {
       button.setAttribute("aria-pressed", String(Number(button.dataset.galleryTarget) === imageIndex));
     });
   }
 
-  gallery.replaceChildren();
-  product.images.forEach((imageSource, index) => {
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = "product-gallery-thumb";
-    button.dataset.galleryTarget = String(index);
-    button.setAttribute("aria-label", `Zobraziť fotografiu ${index + 1} produktu ${product.name}`);
-    button.setAttribute("aria-pressed", String(index === 0));
-    const thumbnail = createProductImage(product, imageSource);
-    thumbnail.setAttribute("aria-hidden", "true");
-    button.append(thumbnail);
-    button.addEventListener("click", () => showView(index));
-    gallery.append(button);
+  function selectVariant(index) {
+    const variant = variants[index];
+    activeImages = variant.images?.length ? variant.images : product.images;
+    document.querySelector("#detail-price").textContent = currency.format(variant.price);
+    addButton.dataset.productPrice = String(variant.price);
+    addButton.dataset.productSize = variant.size;
+    variantSelect.value = String(index);
+
+    gallery.replaceChildren();
+    activeImages.forEach((imageSource, imageIndex) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "product-gallery-thumb";
+      button.dataset.galleryTarget = String(imageIndex);
+      button.setAttribute("aria-label", `Zobraziť fotografiu ${imageIndex + 1} produktu ${product.name}`);
+      button.setAttribute("aria-pressed", String(imageIndex === 0));
+      const thumbnail = createProductImage(product, imageSource);
+      thumbnail.setAttribute("aria-hidden", "true");
+      button.append(thumbnail);
+      button.addEventListener("click", () => showView(imageIndex));
+      gallery.append(button);
+    });
+    showView(0);
+  }
+
+  variantSelect.addEventListener("change", () => {
+    selectVariant(Number(variantSelect.value));
   });
-  showView(0);
+  selectVariant(0);
   layout.hidden = false;
   error.hidden = true;
 }
@@ -977,6 +1020,8 @@ renderProductDetail();
 function saveCart() {
   const savedCart = [...cart.entries()].map(([id, item]) => ({
     id,
+    productId: item.productId,
+    size: item.size,
     name: item.name,
     price: item.price,
     quantity: item.quantity
@@ -1003,21 +1048,23 @@ function renderCart() {
 
     const thumbnail = document.createElement("a");
     thumbnail.className = "cart-item-thumbnail";
-    thumbnail.href = `produkt.html?id=${encodeURIComponent(id)}`;
+    thumbnail.href = `produkt.html?id=${encodeURIComponent(item.productId)}`;
     thumbnail.setAttribute("aria-label", `Zobraziť detail produktu ${item.name}`);
-    const productVisual = getProductVisual(id);
+    const productVisual = getProductVisual(item.productId);
     if (productVisual) thumbnail.append(productVisual);
 
     const details = document.createElement("div");
     details.className = "cart-item-details";
     const name = document.createElement("h3");
     const nameLink = document.createElement("a");
-    nameLink.href = `produkt.html?id=${encodeURIComponent(id)}`;
+    nameLink.href = `produkt.html?id=${encodeURIComponent(item.productId)}`;
     nameLink.textContent = item.name;
     name.append(nameLink);
     const price = document.createElement("p");
     price.textContent = currency.format(item.price * item.quantity);
-    details.append(name, price);
+    const size = document.createElement("p");
+    size.textContent = `${item.size} · ${item.quantity} ks`;
+    details.append(name, size, price);
 
     const controls = document.createElement("div");
     controls.className = "cart-item-controls";
@@ -1065,9 +1112,8 @@ function renderCheckout() {
     details.className = "checkout-item-details";
     const name = document.createElement("h3");
     name.textContent = item.name;
-    const size = productSizes.get(id) || "";
     const meta = document.createElement("p");
-    meta.textContent = `${size} · ${item.quantity} ks`;
+    meta.textContent = `${item.size || productDetails[item.productId]?.size || ""} · ${item.quantity} ks`;
     const price = document.createElement("strong");
     price.textContent = currency.format(item.price * item.quantity);
     details.append(name, meta);
@@ -1297,18 +1343,19 @@ paymentDialog?.addEventListener("close", () => {
 
 document.querySelectorAll(".add-to-cart").forEach((button) => {
   button.addEventListener("click", () => {
-    const { productId, productName } = button.dataset;
+    const { productId, productName, productSize } = button.dataset;
     const price = Number(button.dataset.productPrice);
 
-    if (!productId || !productName || !Number.isFinite(price) || price <= 0) {
+    if (!productId || !productName || !productSize || !Number.isFinite(price) || price <= 0) {
       throw new Error("Produkt v katalógu má neplatné údaje pre košík.");
     }
 
-    const item = cart.get(productId);
+    const cartKey = `${productId}::${productSize}`;
+    const item = cart.get(cartKey);
     if (item) {
       item.quantity += 1;
     } else {
-      cart.set(productId, { name: productName, price, quantity: 1 });
+      cart.set(cartKey, { productId, size: productSize, name: productName, price, quantity: 1 });
     }
 
     renderCart();
