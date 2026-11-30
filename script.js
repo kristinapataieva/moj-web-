@@ -461,7 +461,10 @@ const productDetails = {
     categoryKey: "oci",
     size: "0,55 ml",
     price: 38,
-    images: ["img/produkt/продукты/Y0000006_E000000248_E01_ZHC.jpg.webp"],
+    images: [
+      "img/produkt/продукты/61S30DCY8xS._AC_UF1000,1000_QL80_.jpg",
+      "img/produkt/продукты/Y0000006_E000000248_E01_ZHC.jpg.webp"
+    ],
     description: "Precízna tekutá očná linka s flexibilným hrotom umožňuje nakresliť dokonalú líniu s dlhotrvajúcim efektom."
   },
   "tom-ford-eye-color-quad": {
@@ -492,6 +495,7 @@ const productDetails = {
     size: "6,5 ml",
     price: 37,
     images: [
+      "img/produkt/продукты/LANCOMEHYPNOSEDRAMAMASCARA.jpg",
       "img/produkt/продукты/lancome-hypnose-drama-laohyd011.jpg.avif",
       "img/produkt/продукты/Lancome-Mascara-Waterproof-Hypnose-Drama-Waterproof-01_Excessive_Black-000-3605532202945.jpg"
     ],
@@ -534,7 +538,7 @@ const productDetails = {
     categoryKey: "tvar",
     size: "4 × 3 g",
     price: 58,
-    images: [],
+    images: ["img/produkt/продукты/k8pwaarriznr.jpg"],
     description: "Štvorfarebný sypký púder zmatňuje pleť, fixuje líčenie a opticky zjemňuje textúru pokožky pre zamatový vzhľad."
   },
   "guerlain-terracotta-light": {
@@ -554,7 +558,10 @@ const productDetails = {
     categoryKey: "pery",
     size: "6 ml",
     price: 44,
-    images: ["img/produkt/продукты/Y0000163_E000001060_E01_GHC.jpg.webp"],
+    images: [
+      "img/produkt/продукты/Y0000163_E000001062_E01_ZHC.jpg.webp",
+      "img/produkt/продукты/Y0000163_E000001060_E01_GHC.jpg.webp"
+    ],
     description: "Vyživujúci olej na pery zvýrazňuje ich prirodzený odtieň, dodáva zrkadlový lesk a chráni pery pred vysušením."
   },
   "chanel-rouge-allure-velvet": {
@@ -564,7 +571,7 @@ const productDetails = {
     categoryKey: "pery",
     size: "3,5 g",
     price: 48,
-    images: [],
+    images: ["img/produkt/продукты/SD3dCp1270095-0-global.jpg.avif"],
     description: "Zamatovo matný rúž s intenzívnym pigmentom zanecháva pery hebké, vláčne a elegantne zvýraznené."
   },
   "ysl-loveshine-candy-glaze": {
@@ -627,7 +634,7 @@ const productDetails = {
     categoryKey: "obocie",
     size: "0,27 g",
     price: 42,
-    images: [],
+    images: ["img/produkt/продукты/41EMqUzlxqL._AC_UF894,1000_QL80_.jpg"],
     description: "Vodoodolná ceruzka so skoseným hrotom a kefkou na definovanie tvaru a vyplnenie obočia bez rozmazávania."
   },
   "ysl-couture-brow-gel": {
