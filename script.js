@@ -781,6 +781,87 @@ function normalizeText(value) {
   return value.toLocaleLowerCase("sk").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 }
 
+const searchSuggestions = document.createElement("ul");
+searchSuggestions.className = "search-suggestions";
+searchSuggestions.id = "search-suggestions";
+searchSuggestions.setAttribute("aria-label", "Produkty");
+searchSuggestions.hidden = true;
+searchForm?.append(searchSuggestions);
+searchInput?.setAttribute("aria-autocomplete", "list");
+searchInput?.setAttribute("aria-controls", searchSuggestions.id);
+searchInput?.setAttribute("aria-expanded", "false");
+
+function renderSearchSuggestions() {
+  if (!searchInput || !searchSuggestions) return;
+
+  const query = normalizeText(searchInput.value.trim());
+  const products = Object.entries(productDetails).filter(([, product]) =>
+    normalizeText(`${product.name} ${product.brand} ${product.category}`).includes(query)
+  );
+
+  searchSuggestions.replaceChildren();
+  if (products.length === 0) {
+    const emptyResult = document.createElement("li");
+    emptyResult.className = "search-suggestions-empty";
+    emptyResult.textContent = "Nenašli sa žiadne produkty.";
+    searchSuggestions.append(emptyResult);
+  } else {
+    products.forEach(([productId, product]) => {
+      const item = document.createElement("li");
+      const link = document.createElement("a");
+      link.className = "search-suggestion";
+      link.href = `produkt.html?id=${encodeURIComponent(productId)}`;
+
+      const image = createProductImage(product);
+      image.classList.add("search-suggestion-image");
+      image.setAttribute("aria-hidden", "true");
+      const imageElement = image.querySelector("img");
+      if (imageElement) imageElement.alt = "";
+
+      const details = document.createElement("span");
+      details.className = "search-suggestion-details";
+      const name = document.createElement("span");
+      name.className = "search-suggestion-name";
+      name.textContent = product.name;
+      const meta = document.createElement("span");
+      meta.className = "search-suggestion-meta";
+      meta.textContent = `${product.brand} · ${product.size}`;
+      details.append(name, meta);
+
+      const price = document.createElement("span");
+      price.className = "search-suggestion-price";
+      price.textContent = currency.format(product.price);
+
+      link.append(image, details, price);
+      item.append(link);
+      searchSuggestions.append(item);
+    });
+  }
+
+  searchSuggestions.hidden = false;
+  searchInput.setAttribute("aria-expanded", "true");
+}
+
+function closeSearchSuggestions() {
+  searchSuggestions.hidden = true;
+  searchInput?.setAttribute("aria-expanded", "false");
+}
+
+searchInput?.addEventListener("focus", renderSearchSuggestions);
+searchInput?.addEventListener("input", () => {
+  renderSearchSuggestions();
+  filterProducts();
+});
+document.addEventListener("click", (event) => {
+  if (!searchForm?.contains(event.target)) closeSearchSuggestions();
+});
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && !searchSuggestions.hidden) {
+    searchInput?.focus();
+    closeSearchSuggestions();
+  }
+});
+
 function filterProducts() {
   const query = normalizeText(searchInput?.value.trim() || "");
   let visibleCount = 0;
@@ -851,8 +932,6 @@ if (searchForm) {
     filterProducts();
   });
 }
-
-if (searchInput) searchInput.addEventListener("input", filterProducts);
 
 const initialSearchQuery = new URLSearchParams(window.location.search).get("q");
 if (searchInput && initialSearchQuery) {
