@@ -559,6 +559,7 @@ const productDetails = {
     size: "6 ml",
     price: 44,
     images: [
+      "img/produkt/продукты/Y0000163_E000001057_E01_RHC.jpg.webp",
       "img/produkt/продукты/Y0000163_E000001062_E01_ZHC.jpg.webp",
       "img/produkt/продукты/Y0000163_E000001060_E01_GHC.jpg.webp"
     ],
@@ -571,7 +572,7 @@ const productDetails = {
     categoryKey: "pery",
     size: "3,5 g",
     price: 48,
-    images: ["img/produkt/продукты/SD3dCp1270095-0-global.jpg.avif"],
+    images: ["img/produkt/продукты/rvqr4homsgnf.jpg"],
     description: "Zamatovo matný rúž s intenzívnym pigmentom zanecháva pery hebké, vláčne a elegantne zvýraznené."
   },
   "ysl-loveshine-candy-glaze": {
@@ -697,6 +698,7 @@ function createProductCard(productId) {
   const product = productDetails[productId];
   const card = document.createElement("article");
   card.className = "product-card";
+  card.dataset.productId = productId;
   card.dataset.reveal = "";
   card.dataset.category = product.categoryKey;
   card.dataset.search = `${product.name} ${product.brand} ${product.category} ${product.description}`;
