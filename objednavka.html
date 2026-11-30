@@ -197,6 +197,17 @@
                     <input id="standard-postal-code" name="postalCode" type="text" autocomplete="postal-code" required>
                   </label>
                 </div>
+                <label class="checkout-field" for="standard-country">
+                  Krajina
+                  <select id="standard-country" name="country" autocomplete="country" required>
+                    <option value="SK">Slovensko</option>
+                    <option value="CZ">Česká republika</option>
+                    <option value="AT">Rakúsko</option>
+                    <option value="PL">Poľsko</option>
+                    <option value="HU">Maďarsko</option>
+                    <option value="DE">Nemecko</option>
+                  </select>
+                </label>
                 <label class="checkout-field" for="standard-delivery">
                   Spôsob dopravy
                   <select id="standard-delivery" name="delivery" required>
@@ -224,10 +235,19 @@
             <button class="checkout-button checkout-submit" type="submit">Dokončiť objednávku</button>
           </form>
         </section>
-        <p class="checkout-confirmation" id="order-confirmation" role="status" aria-live="polite" hidden></p>
       </div>
     </div>
   </main>
+
+  <dialog class="order-success" id="order-success" aria-labelledby="order-success-title">
+    <div class="order-success-content">
+      <p class="eyebrow">LUXE <span class="eyebrow-divider">/</span> Objednávka dokončená</p>
+      <h2 id="order-success-title">Ďakujeme za vašu objednávku<span class="period">.</span></h2>
+      <p class="order-success-number" id="order-success-number"></p>
+      <a class="checkout-button order-success-link" href="index.html">Späť na hlavnú stránku</a>
+    </div>
+    <p class="order-success-notice">Upozornenie: Ide o ukážkovú simuláciu platby, žiadne peniaze neboli strhnuté ani údaje odoslané.</p>
+  </dialog>
 
   <dialog class="payment-dialog" id="payment-dialog" aria-labelledby="payment-title">
     <div class="payment-dialog-header">

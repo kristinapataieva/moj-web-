@@ -575,7 +575,8 @@ const checkoutItems = document.querySelector("#checkout-items");
 const checkoutTotal = document.querySelector("#checkout-total");
 const checkoutDeliveryTotal = document.querySelector("#checkout-delivery-total");
 const checkoutEmpty = document.querySelector("#checkout-empty");
-const orderConfirmation = document.querySelector("#order-confirmation");
+const orderSuccess = document.querySelector("#order-success");
+const orderSuccessNumber = document.querySelector("#order-success-number");
 const checkoutModeButtons = [...document.querySelectorAll("[data-checkout-mode]")];
 const checkoutModePanels = {
   quick: document.querySelector("#quick-checkout-panel"),
@@ -860,7 +861,6 @@ function setCheckoutMode(mode) {
 checkoutModeButtons.forEach((button) => {
   button.addEventListener("click", () => {
     setCheckoutMode(button.dataset.checkoutMode);
-    if (orderConfirmation) orderConfirmation.hidden = true;
   });
 });
 
@@ -899,23 +899,23 @@ function saveCustomerProfile(formData, email) {
   }));
 }
 
-function completeCheckout(form, email, paid = false) {
+function completeCheckout(form, email) {
   if (!cart.size) return;
 
   const formData = new FormData(form);
   saveCustomerProfile(formData, email || String(formData.get("email") || ""));
-  const customerName = formData.get("name");
   cart.clear();
   saveCart();
   renderCheckout();
 
-  if (orderConfirmation) {
-    orderConfirmation.textContent = paid
-      ? `Ďakujeme${customerName ? `, ${customerName}` : ""}. Platba bola úspešne simulovaná v ukážkovej bráne a objednávka bola zaznamenaná. Žiadne peniaze neboli strhnuté ani údaje odoslané.`
-      : `Ďakujeme${customerName ? `, ${customerName}` : ""}. Objednávka na dobierku bola zaznamenaná v ukážkovej pokladni. Údaje neboli odoslané.`;
-    orderConfirmation.hidden = false;
+  if (orderSuccess && orderSuccessNumber) {
+    const orderNumber = Math.floor(100000 + Math.random() * 900000);
+    orderSuccessNumber.textContent = `Číslo objednávky: #LX-${orderNumber}`;
+    orderSuccess.showModal();
   }
 }
+
+orderSuccess?.addEventListener("cancel", (event) => event.preventDefault());
 
 function openPaymentDialog(form, email) {
   if (!paymentDialog || !paymentForm) return;
@@ -1028,7 +1028,7 @@ paymentForm?.addEventListener("submit", (event) => {
   paymentDialog.close();
   paymentForm.reset();
   updatePaymentMethod("card");
-  completeCheckout(checkout.form, checkout.email, true);
+  completeCheckout(checkout.form, checkout.email);
 });
 
 paymentDialogClose?.addEventListener("click", () => {
