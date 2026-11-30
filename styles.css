@@ -1379,6 +1379,7 @@ button:focus-visible {
   height: 100%;
   padding: 16px;
   object-fit: contain;
+  mix-blend-mode: multiply;
 }
 
 .product-image-placeholder {
