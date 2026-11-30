@@ -381,6 +381,354 @@ document.querySelectorAll(".luxe-footer-links a").forEach((link) => {
 });
 legalTabs.forEach((tab) => tab.addEventListener("click", () => renderLegalDocument(tab.dataset.legalTab)));
 
+const currency = new Intl.NumberFormat("sk-SK", {
+  style: "currency",
+  currency: "EUR"
+});
+
+const productDetails = {
+  "estee-lauder-anr": {
+    name: "Estée Lauder Advanced Night Repair Synchronized Multi-Recovery Complex",
+    brand: "Estée Lauder",
+    category: "Starostlivosť o pleť",
+    categoryKey: "plet",
+    size: "30 ml",
+    price: 92,
+    images: ["img/el_anr_1.jpg", "img/el_anr_2.jpg", "img/el_anr_3.jpg"],
+    description: "Nočné regeneračné sérum pomáha vyhladzovať jemné linky, podporuje obnovu pleti a zanecháva ju žiarivú a oddýchnutú."
+  },
+  "la-mer-soft-cream": {
+    name: "La Mer The Moisturizing Soft Cream",
+    brand: "La Mer",
+    category: "Starostlivosť o pleť",
+    categoryKey: "plet",
+    size: "30 ml",
+    price: 195,
+    images: ["img/lamer_cream_1.jpg", "img/lamer_cream_2.jpg", "img/lamer_cream_3.jpg"],
+    description: "Luxusný hydratačný krém s hodvábnou textúrou intenzívne vyživuje pokožku, posilňuje jej bariéru a dodáva jej jemnosť."
+  },
+  "lancome-genifique": {
+    name: "Lancôme Génifique Ultimate Serum",
+    brand: "Lancôme",
+    category: "Starostlivosť o pleť",
+    categoryKey: "plet",
+    size: "30 ml",
+    price: 98,
+    images: ["img/lancome_genifique_1.jpg", "img/lancome_genifique_2.jpg", "img/lancome_genifique_3.jpg"],
+    description: "Sérum posilňuje kožnú bariéru, zjednocuje textúru pleti a navracia jej zdravý jas a pružnosť."
+  },
+  "guerlain-abeille-royale-oil": {
+    name: "Guerlain Abeille Royale Youth Watery Oil",
+    brand: "Guerlain",
+    category: "Starostlivosť o pleť",
+    categoryKey: "plet",
+    size: "30 ml",
+    price: 104,
+    images: ["img/guerlain_oil_1.jpg", "img/guerlain_oil_2.jpg", "img/guerlain_oil_3.jpg"],
+    description: "Ľahký pleťový olej spája silu medu a materskej kašičky, rýchlo sa vstrebáva a zanecháva pleť vyplnenú a hebkú."
+  },
+  "shiseido-sun-protector": {
+    name: "Shiseido Expert Sun Protector Face Cream SPF50+",
+    brand: "Shiseido",
+    category: "Starostlivosť o pleť",
+    categoryKey: "plet",
+    size: "50 ml",
+    price: 49,
+    images: ["img/shiseido_sun_1.jpg", "img/shiseido_sun_2.jpg", "img/shiseido_sun_3.jpg"],
+    description: "Ochranný krém s SPF50+ vytvára neviditeľný štít proti UV žiareniu a zároveň udržiava pleť hydratovanú počas celého dňa."
+  },
+  "ysl-lash-clash": {
+    name: "YSL Lash Clash Extreme Volume Mascara",
+    brand: "YSL",
+    category: "Kozmetika na oči",
+    categoryKey: "oci",
+    size: "9 ml",
+    price: 39,
+    images: ["img/ysl_lash_1.jpg", "img/ysl_lash_2.jpg", "img/ysl_lash_3.jpg"],
+    description: "Luxusná riasenka dodáva mihalniciam výrazný objem, intenzívnu čiernu farbu a dramatický pohľad bez zaťaženia."
+  },
+  "dior-diorshow-liner": {
+    name: "Dior Diorshow On Stage Liner",
+    brand: "Dior",
+    category: "Kozmetika na oči",
+    categoryKey: "oci",
+    size: "0,55 ml",
+    price: 38,
+    images: ["img/dior_liner_1.jpg", "img/dior_liner_2.jpg", "img/dior_liner_3.jpg"],
+    description: "Precízna tekutá očná linka s flexibilným hrotom umožňuje nakresliť dokonalú líniu s dlhotrvajúcim efektom."
+  },
+  "tom-ford-eye-color-quad": {
+    name: "Tom Ford Eye Color Quad",
+    brand: "Tom Ford",
+    category: "Kozmetika na oči",
+    categoryKey: "oci",
+    size: "9 g",
+    price: 89,
+    images: ["img/tf_quad_1.jpg", "img/tf_quad_2.jpg", "img/tf_quad_3.jpg"],
+    description: "Štvorica harmonicky zladených očných tieňov s hodvábnou textúrou na jemné denné aj sofistikované večerné líčenie."
+  },
+  "chanel-ombre-premiere-laque": {
+    name: "Chanel Ombre Première Laque",
+    brand: "Chanel",
+    category: "Kozmetika na oči",
+    categoryKey: "oci",
+    size: "6 ml",
+    price: 41,
+    images: ["img/chanel_shadow_1.jpg", "img/chanel_shadow_2.jpg", "img/chanel_shadow_3.jpg"],
+    description: "Tekutý očný tieň s jemným metalickým leskom sa ľahko nanáša a drží na viečku po celý deň bez zlievania."
+  },
+  "lancome-hypnose-drama": {
+    name: "Lancôme Hypnôse Drama Mascara",
+    brand: "Lancôme",
+    category: "Kozmetika na oči",
+    categoryKey: "oci",
+    size: "6,5 ml",
+    price: 37,
+    images: ["img/lancome_hypnose_1.jpg", "img/lancome_hypnose_2.jpg", "img/lancome_hypnose_3.jpg"],
+    description: "Riasenka okamžite zahusťuje a natáča mihalnice od korienkov po končeky pre elegantný a otvorený pohľad."
+  },
+  "armani-luminous-silk": {
+    name: "Giorgio Armani Luminous Silk Foundation",
+    brand: "Giorgio Armani",
+    category: "Kozmetika na tvár",
+    categoryKey: "tvar",
+    size: "30 ml",
+    price: 62,
+    images: ["img/armani_silk_1.jpg", "img/armani_silk_2.jpg", "img/armani_silk_3.jpg"],
+    description: "Ikonický tekutý make-up zjednocuje tón pleti, vyhladzuje ju a vytvára prirodzene žiarivý hodvábny finiš."
+  },
+  "dior-forever-concealer": {
+    name: "Dior Forever Skin Correct Concealer",
+    brand: "Dior",
+    category: "Kozmetika na tvár",
+    categoryKey: "tvar",
+    size: "11 ml",
+    price: 44,
+    images: ["img/dior_concealer_1.jpg", "img/dior_concealer_2.jpg", "img/dior_concealer_3.jpg"],
+    description: "Vysoko krycí krémový korektor spoľahlivo prekrýva nedokonalosti aj kruhy pod očami a hydratuje pleť bez usadzovania v linkách."
+  },
+  "chanel-joues-contraste": {
+    name: "Chanel Joues Contraste Powder Blush",
+    brand: "Chanel",
+    category: "Kozmetika na tvár",
+    categoryKey: "tvar",
+    size: "4 g",
+    price: 52,
+    images: ["img/chanel_blush_1.jpg", "img/chanel_blush_2.jpg", "img/chanel_blush_3.jpg"],
+    description: "Jemne mletá púdrová lícenka dodáva lícam zdravý svieži nádych a prirodzene splýva s pokožkou."
+  },
+  "givenchy-prisme-libre": {
+    name: "Givenchy Prisme Libre Loose Powder",
+    brand: "Givenchy",
+    category: "Kozmetika na tvár",
+    categoryKey: "tvar",
+    size: "4 × 3 g",
+    price: 58,
+    images: ["img/givenchy_powder_1.jpg", "img/givenchy_powder_2.jpg", "img/givenchy_powder_3.jpg"],
+    description: "Štvorfarebný sypký púder zmatňuje pleť, fixuje líčenie a opticky zjemňuje textúru pokožky pre zamatový vzhľad."
+  },
+  "guerlain-terracotta-light": {
+    name: "Guerlain Terracotta Light Bronzing Powder",
+    brand: "Guerlain",
+    category: "Kozmetika na tvár",
+    categoryKey: "tvar",
+    size: "10 g",
+    price: 56,
+    images: ["img/guerlain_bronzer_1.jpg", "img/guerlain_bronzer_2.jpg", "img/guerlain_bronzer_3.jpg"],
+    description: "Legendárny bronzer dodáva pleti prirodzený slnkom pobozkaný tón a jemne zvýrazňuje kontúry tváre."
+  },
+  "dior-addict-lip-glow-oil": {
+    name: "Dior Addict Lip Glow Oil",
+    brand: "Dior",
+    category: "Na pery",
+    categoryKey: "pery",
+    size: "6 ml",
+    price: 44,
+    images: ["img/dior_lip_oil_1.jpg", "img/dior_lip_oil_2.jpg", "img/dior_lip_oil_3.jpg"],
+    description: "Vyživujúci olej na pery zvýrazňuje ich prirodzený odtieň, dodáva zrkadlový lesk a chráni pery pred vysušením."
+  },
+  "chanel-rouge-allure-velvet": {
+    name: "Chanel Rouge Allure Velvet",
+    brand: "Chanel",
+    category: "Na pery",
+    categoryKey: "pery",
+    size: "3,5 g",
+    price: 48,
+    images: ["img/chanel_velvet_1.jpg", "img/chanel_velvet_2.jpg", "img/chanel_velvet_3.jpg"],
+    description: "Zamatovo matný rúž s intenzívnym pigmentom zanecháva pery hebké, vláčne a elegantne zvýraznené."
+  },
+  "ysl-loveshine-candy-glaze": {
+    name: "YSL Loveshine Candy Glaze Lip Gloss Stick",
+    brand: "YSL",
+    category: "Na pery",
+    categoryKey: "pery",
+    size: "3,2 g",
+    price: 43,
+    images: ["img/ysl_glaze_1.jpg", "img/ysl_glaze_2.jpg", "img/ysl_glaze_3.jpg"],
+    description: "Lesklý balzamový rúž spája sýtu farbu a ošetrujúce zloženie pre šťavnatý a plný vzhľad pier."
+  },
+  "tom-ford-lip-color": {
+    name: "Tom Ford Lip Color Satin Matte",
+    brand: "Tom Ford",
+    category: "Na pery",
+    categoryKey: "pery",
+    size: "3,3 g",
+    price: 62,
+    images: ["img/tf_lipstick_1.jpg", "img/tf_lipstick_2.jpg", "img/tf_lipstick_3.jpg"],
+    description: "Luxusný rúž so saténovo matným finišom ponúka vysoké krytie jedným ťahom a komfortné celodenné nosenie."
+  },
+  "sisley-nutritive-lip-balm": {
+    name: "Sisley Nutritive Lip Balm",
+    brand: "Sisley",
+    category: "Na pery",
+    categoryKey: "pery",
+    size: "9 g",
+    price: 68,
+    images: ["img/sisley_balm_1.jpg", "img/sisley_balm_2.jpg", "img/sisley_balm_3.jpg"],
+    description: "Intenzívny regeneračný balzam okamžite upokojuje suché pery, vyhladzuje ich a obnovuje ich prirodzenú jemnosť."
+  },
+  "dior-diorshow-brow-styler": {
+    name: "Dior Diorshow Brow Styler",
+    brand: "Dior",
+    category: "Obočie",
+    categoryKey: "obocie",
+    size: "0,09 g",
+    price: 33,
+    images: ["img/dior_brow_1.jpg", "img/dior_brow_2.jpg", "img/dior_brow_3.jpg"],
+    description: "Ultratenká vysúvacia ceruzka umožňuje precízne dokresliť jednotlivé chĺpky a vytvarovať prirodzene upravené obočie."
+  },
+  "hourglass-arch-brow-gel": {
+    name: "Hourglass Arch Brow Volumizing Fiber Gel",
+    brand: "Hourglass",
+    category: "Obočie",
+    categoryKey: "obocie",
+    size: "3 ml",
+    price: 36,
+    images: ["img/hourglass_brow_1.jpg", "img/hourglass_brow_2.jpg", "img/hourglass_brow_3.jpg"],
+    description: "Tónovaný gél s mikrovláknami dodáva obočiu plnosť, jemne ho zafarbí a spoľahlivo fixuje počas celého dňa."
+  },
+  "chanel-stylo-sourcils": {
+    name: "Chanel Stylo Sourcils Waterproof",
+    brand: "Chanel",
+    category: "Obočie",
+    categoryKey: "obocie",
+    size: "0,27 g",
+    price: 42,
+    images: ["img/chanel_brow_1.jpg", "img/chanel_brow_2.jpg", "img/chanel_brow_3.jpg"],
+    description: "Vodoodolná ceruzka so skoseným hrotom a kefkou na definovanie tvaru a vyplnenie obočia bez rozmazávania."
+  },
+  "ysl-couture-brow-gel": {
+    name: "YSL Couture Brow Gel",
+    brand: "YSL",
+    category: "Obočie",
+    categoryKey: "obocie",
+    size: "7,7 ml",
+    price: 35,
+    images: ["img/ysl_brow_1.jpg", "img/ysl_brow_2.jpg", "img/ysl_brow_3.jpg"],
+    description: "Fixačný gél skrotí nepoddajné chĺpky, dodá im jemný lesk a udrží upravený tvar obočia bez pocitu stvrdnutia."
+  },
+  "givenchy-mister-brow-groom": {
+    name: "Givenchy Mister Brow Groom",
+    brand: "Givenchy",
+    category: "Obočie",
+    categoryKey: "obocie",
+    size: "5,5 ml",
+    price: 31,
+    images: ["img/givenchy_brow_1.jpg", "img/givenchy_brow_2.jpg", "img/givenchy_brow_3.jpg"],
+    description: "Priehľadný fixačný gél s nelepivou textúrou upraví obočie do prirodzeného alebo laminovaného tvaru na celý deň."
+  }
+};
+
+const productCategories = Object.fromEntries(
+  Object.entries(productDetails).map(([id, product]) => [id, product.categoryKey])
+);
+const homeFeaturedProducts = [
+  "estee-lauder-anr",
+  "ysl-lash-clash",
+  "armani-luminous-silk",
+  "dior-addict-lip-glow-oil",
+  "dior-diorshow-brow-styler"
+];
+
+function createProductImage(product, imageSource = product.images[0]) {
+  const visual = document.createElement("div");
+  visual.className = "product-visual product-image-visual";
+  visual.setAttribute("aria-label", `Fotografia produktu ${product.name}`);
+
+  const placeholder = document.createElement("span");
+  placeholder.className = "product-image-placeholder";
+  placeholder.textContent = product.brand;
+  placeholder.setAttribute("aria-hidden", "true");
+  visual.append(placeholder);
+
+  const image = document.createElement("img");
+  image.alt = `Produkt ${product.name}`;
+  image.loading = "lazy";
+  image.decoding = "async";
+  image.addEventListener("load", () => visual.classList.add("has-product-image"), { once: true });
+  image.addEventListener("error", () => image.remove(), { once: true });
+  image.src = imageSource;
+  visual.append(image);
+  return visual;
+}
+
+function createProductCard(productId) {
+  const product = productDetails[productId];
+  const card = document.createElement("article");
+  card.className = "product-card";
+  card.dataset.reveal = "";
+  card.dataset.category = product.categoryKey;
+  card.dataset.search = `${product.name} ${product.brand} ${product.category} ${product.description}`;
+
+  const visualLink = document.createElement("a");
+  visualLink.className = "product-visual-link";
+  visualLink.href = `produkt.html?id=${encodeURIComponent(productId)}`;
+  visualLink.setAttribute("aria-label", `Zobraziť detail produktu ${product.name}`);
+  visualLink.append(createProductImage(product));
+
+  const info = document.createElement("div");
+  info.className = "product-info";
+  const copy = document.createElement("div");
+  const category = document.createElement("p");
+  category.className = "product-category";
+  category.append(document.createTextNode(product.category.toLocaleUpperCase("sk")), document.createTextNode(" · "), document.createTextNode(product.brand));
+  const name = document.createElement("h3");
+  const nameLink = document.createElement("a");
+  nameLink.className = "product-name-link";
+  nameLink.href = visualLink.href;
+  nameLink.textContent = product.name;
+  name.append(nameLink);
+  const size = document.createElement("p");
+  size.className = "product-size";
+  size.textContent = product.size;
+  copy.append(category, name, size);
+
+  const price = document.createElement("span");
+  price.className = "product-price";
+  price.textContent = currency.format(product.price);
+  info.append(copy, price);
+
+  const addButton = document.createElement("button");
+  addButton.className = "add-to-cart";
+  addButton.type = "button";
+  addButton.dataset.productId = productId;
+  addButton.dataset.productName = product.name;
+  addButton.dataset.productPrice = String(product.price);
+  addButton.setAttribute("aria-label", `Pridať ${product.name} do košíka`);
+  addButton.append(document.createTextNode("Pridať do košíka "), Object.assign(document.createElement("span"), { textContent: "+" }));
+  addButton.lastElementChild.setAttribute("aria-hidden", "true");
+
+  card.append(visualLink, info, addButton);
+  return card;
+}
+
+document.querySelectorAll("#product-grid").forEach((grid) => {
+  const productsToShow = grid.classList.contains("catalog-page-grid")
+    ? Object.keys(productDetails)
+    : homeFeaturedProducts;
+  grid.replaceChildren(...productsToShow.map(createProductCard));
+});
+
 const searchForm = document.querySelector("#product-search");
 const searchInput = document.querySelector("#search-input");
 const productCards = [...document.querySelectorAll(".product-card")];
@@ -389,125 +737,6 @@ const categoryFilterButtons = [...document.querySelectorAll("[data-product-categ
 const catalogEmpty = document.querySelector("#catalog-empty");
 const catalogShowAll = document.querySelector("#catalog-show-all");
 let activeProductCategory = "all";
-
-const productDetails = {
-  "glow-serum": {
-    name: "Rozjasňujúce sérum",
-    category: "SÉRUM · LUXE",
-    size: "30 ml",
-    price: 34,
-    description: "Ľahké každodenné sérum s vitamínom C, ktoré pomáha pleti pôsobiť rozžiarenejšie a zjednotenejšie. Rýchlo sa vstrebáva a zanecháva príjemný, hydratovaný pocit bez ťažkého filmu.",
-    effects: "Rozjasňuje vzhľad pleti, podporuje rovnomernejší tón a dodáva pleti hydratáciu.",
-    inci: "Aqua, Glycerin, Propanediol, Ascorbyl Glucoside, Sodium Hyaluronate, Panthenol, Xanthan Gum, Sodium Citrate, Citric Acid, Phenoxyethanol, Ethylhexylglycerin.",
-    use: "Ráno alebo večer naneste 2 až 3 kvapky na čistú a suchú pleť. Jemne rozotrite a pokračujte hydratačným krémom. Cez deň používajte ochranu pred slnkom."
-  },
-  "daily-cream": {
-    name: "Hydratačný krém",
-    category: "KRÉM · BOTANICA",
-    size: "50 ml",
-    price: 42,
-    description: "Výživný, no ľahký krém na každodenné použitie. Kombinuje hydratačné zložky s rastlinnými olejmi, aby pomáhal udržať komfort pleti počas celého dňa.",
-    effects: "Pomáha zmierniť pocit suchosti, zjemňuje pleť a podporuje jej prirodzenú ochrannú bariéru.",
-    inci: "Aqua, Glycerin, Caprylic/Capric Triglyceride, Butyrospermum Parkii Butter, Squalane, Cetearyl Alcohol, Glyceryl Stearate Citrate, Panthenol, Tocopherol, Xanthan Gum, Sodium Benzoate, Potassium Sorbate.",
-    use: "Ráno a večer naneste primerané množstvo na čistú pleť tváre a krku. Jemne vmasírujte, kým sa krém nevstrebe."
-  },
-  "calming-oil": {
-    name: "Čistiaci pleťový olej",
-    category: "ČISTENIE · LUXE",
-    size: "100 ml",
-    price: 28,
-    description: "Jemný odličovací olej rozpúšťa každodenné nečistoty aj make-up bez zbytočného vysušovania. Pri kontakte s vodou sa mení na ľahkú emulziu, ktorá sa ľahko oplachuje.",
-    effects: "Čistí pleť, pomáha rozpustiť make-up a zanecháva pokožku jemnú a komfortnú.",
-    inci: "Helianthus Annuus Seed Oil, Caprylic/Capric Triglyceride, Polyglyceryl-4 Oleate, Simmondsia Chinensis Seed Oil, Tocopherol, Parfum.",
-    use: "Niekoľko pumpnutí rozotrite suchými rukami na suchú pleť. Navlhčite ruky, vytvorte ľahkú emulziu a dôkladne opláchnite vlažnou vodou."
-  },
-  "night-cream": {
-    name: "Nočný regeneračný krém",
-    category: "KRÉM · LUXE",
-    size: "50 ml",
-    price: 46,
-    description: "Bohatší nočný krém s príjemnou textúrou, ktorý dopĺňa večernú rutinu starostlivosti. Hydratačné a zjemňujúce zložky pomáhajú pleti cítiť sa ráno oddýchnuto.",
-    effects: "Počas noci hydratuje, zjemňuje a pomáha obnoviť komfort suchej či unavenej pleti.",
-    inci: "Aqua, Glycerin, Squalane, Butyrospermum Parkii Butter, Cetearyl Alcohol, Niacinamide, Glyceryl Stearate Citrate, Panthenol, Allantoin, Tocopherol, Xanthan Gum, Phenoxyethanol, Ethylhexylglycerin.",
-    use: "Večer naneste na čistú pleť tváre a krku ako posledný krok starostlivosti. Vynechajte bezprostredné okolie očí."
-  },
-  "hydra-tonic": {
-    name: "Hydratačné tonikum",
-    category: "TONIKUM · BOTANICA",
-    size: "150 ml",
-    price: 24,
-    description: "Osviežujúce tonikum pripraví pleť na ďalšie kroky rutiny. Ľahká vodná textúra sa rýchlo vstrebáva a pomáha pleti udržať pocit hydratácie.",
-    effects: "Osviežuje a hydratuje pleť a zanecháva ju jemnú a príjemne pružnú.",
-    inci: "Aqua, Glycerin, Aloe Barbadensis Leaf Juice, Betaine, Panthenol, Sodium Hyaluronate, Allantoin, Sodium Citrate, Citric Acid, Sodium Benzoate, Potassium Sorbate.",
-    use: "Naneste na čistú pleť dlaňami alebo kozmetickým tampónom. Neoplachujte a pokračujte sérom alebo krémom."
-  },
-  "lip-balm": {
-    name: "Vyživujúci balzam na pery",
-    category: "BALZAM · LUXE",
-    size: "15 ml",
-    price: 16,
-    description: "Ochranný balzam s rastlinnými maslami a olejmi zjemňuje suché pery a vytvára na nich príjemnú ochrannú vrstvu.",
-    effects: "Vyživuje, zjemňuje a pomáha chrániť pery pred vysušovaním.",
-    inci: "Ricinus Communis Seed Oil, Cera Alba, Butyrospermum Parkii Butter, Cocos Nucifera Oil, Helianthus Annuus Seed Oil, Tocopherol, Aroma.",
-    use: "Naneste tenkú vrstvu na pery podľa potreby počas dňa. Možno použiť aj ako výživnú nočnú starostlivosť."
-  },
-  "body-butter": {
-    name: "Telové maslo",
-    category: "TELOVÁ STAROSTLIVOSŤ · BOTANICA",
-    size: "200 ml",
-    price: 38,
-    description: "Bohaté telové maslo s krémovou textúrou sa pri nanášaní ľahko rozotiera. Je určené na pravidelnú starostlivosť o suchú pokožku tela.",
-    effects: "Intenzívne hydratuje, vyživuje a zanecháva pokožku hladkú a pružnú.",
-    inci: "Aqua, Butyrospermum Parkii Butter, Glycerin, Cocos Nucifera Oil, Caprylic/Capric Triglyceride, Cetearyl Alcohol, Glyceryl Stearate Citrate, Tocopherol, Xanthan Gum, Sodium Benzoate, Potassium Sorbate.",
-    use: "Po sprche alebo kúpeli naneste na čistú pokožku a jemne vmasírujte. Zamerajte sa na suchšie miesta, ako sú lakte a kolená."
-  },
-  "clear-mask": {
-    name: "Čistiaca pleťová maska",
-    category: "MASKA · LUXE",
-    size: "75 ml",
-    price: 32,
-    description: "Krémová maska dopĺňa týždennú rutinu čistenia. Kaolín a upokojujúce zložky pomáhajú pleť osviežiť bez nepríjemného pocitu pnutia.",
-    effects: "Pomáha absorbovať prebytočný maz, osviežuje pleť a zanecháva ju hladšiu na dotyk.",
-    inci: "Aqua, Kaolin, Glycerin, Bentonite, Caprylic/Capric Triglyceride, Aloe Barbadensis Leaf Juice, Panthenol, Allantoin, Xanthan Gum, Phenoxyethanol, Ethylhexylglycerin.",
-    use: "Raz až dvakrát týždenne naneste rovnomernú vrstvu na čistú pleť. Nechajte pôsobiť 8 až 10 minút a opláchnite vlažnou vodou."
-  }
-};
-
-const productCategories = {
-  "glow-serum": "plet",
-  "daily-cream": "plet",
-  "calming-oil": "plet",
-  "night-cream": "plet",
-  "hydra-tonic": "plet",
-  "lip-balm": "pery",
-  "body-butter": "plet",
-  "clear-mask": "plet"
-};
-
-productCards.forEach((card) => {
-  const productId = card.querySelector(".add-to-cart")?.dataset.productId;
-  if (!productId) return;
-  if (productCategories[productId]) card.dataset.category = productCategories[productId];
-
-  const visual = card.querySelector(".product-visual");
-  const title = card.querySelector(".product-info h3");
-  const product = productDetails[productId];
-  if (visual && !visual.closest("a")) {
-    const link = document.createElement("a");
-    link.className = "product-visual-link";
-    link.href = `produkt.html?id=${encodeURIComponent(productId)}`;
-    link.setAttribute("aria-label", `Zobraziť detail produktu ${product?.name || title?.textContent.trim() || ""}`);
-    visual.before(link);
-    link.append(visual);
-  }
-  if (title && !title.querySelector("a")) {
-    const link = document.createElement("a");
-    link.className = "product-name-link";
-    link.href = `produkt.html?id=${encodeURIComponent(productId)}`;
-    link.append(...title.childNodes);
-    title.append(link);
-  }
-});
 
 function normalizeText(value) {
   return value.toLocaleLowerCase("sk").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
@@ -593,36 +822,7 @@ if (searchInput && initialSearchQuery) {
 filterProducts();
 
 const cart = new Map();
-const productVisuals = new Map(productCards.flatMap((card) => {
-  const productId = card.querySelector(".add-to-cart")?.dataset.productId;
-  const visual = card.querySelector(".product-visual");
-  return productId && visual ? [[productId, visual]] : [];
-}));
-const fallbackProductVisuals = {
-  "glow-serum": ["visual-serum", "serum", "LUXE", "GLOW SERUM", "Bestseller"],
-  "daily-cream": ["visual-cream", "cream", "BOTANICA", "DAILY CREAM", "Každodenný rituál"],
-  "calming-oil": ["visual-oil", "oil", "LUXE", "CALMING OIL", "Jemné čistenie"],
-  "night-cream": ["visual-cream", "cream", "LUXE", "NIGHT CREAM", "Novinka"],
-  "hydra-tonic": ["visual-serum", "serum", "BOTANICA", "HYDRA TONIC", "Hydratácia"],
-  "lip-balm": ["visual-oil", "cream", "LUXE", "LIP BALM", "Denný základ"],
-  "body-butter": ["visual-cream", "cream", "BOTANICA", "BODY BUTTER", "Pre telo"],
-  "clear-mask": ["visual-oil", "cream", "LUXE", "CLEAR MASK", "Týždenný rituál"]
-};
-const fallbackProductSizes = {
-  "glow-serum": "30 ml",
-  "daily-cream": "50 ml",
-  "calming-oil": "100 ml",
-  "night-cream": "50 ml",
-  "hydra-tonic": "150 ml",
-  "lip-balm": "15 ml",
-  "body-butter": "200 ml",
-  "clear-mask": "75 ml"
-};
-const productSizes = new Map(productCards.flatMap((card) => {
-  const productId = card.querySelector(".add-to-cart")?.dataset.productId;
-  const size = card.querySelector(".product-size")?.textContent.trim();
-  return productId && size ? [[productId, size]] : [];
-}));
+const productSizes = new Map(Object.entries(productDetails).map(([id, product]) => [id, product.size]));
 try {
   const savedCart = JSON.parse(localStorage.getItem("luxe-cart") || "[]");
   savedCart.forEach((item) => {
@@ -671,10 +871,6 @@ const paymentCardFields = document.querySelector("#payment-card-fields");
 const paymentMethodNote = document.querySelector("#payment-method-note");
 const paymentDialogClose = document.querySelector(".payment-dialog-close");
 let pendingCheckout = null;
-const currency = new Intl.NumberFormat("sk-SK", {
-  style: "currency",
-  currency: "EUR"
-});
 
 function createCartControl(label, action, text, className = "") {
   const button = document.createElement("button");
@@ -687,47 +883,8 @@ function createCartControl(label, action, text, className = "") {
 }
 
 function getProductVisual(productId) {
-  const source = productVisuals.get(productId);
-  if (source) return source.cloneNode(true);
-
-  const visualDetails = Object.prototype.hasOwnProperty.call(fallbackProductVisuals, productId)
-    ? fallbackProductVisuals[productId]
-    : null;
-  if (!visualDetails) return null;
-
-  const [background, containerType, brand, productName, badgeText] = visualDetails;
-  const visual = document.createElement("div");
-  visual.className = `product-visual ${background}`;
-
-  const container = document.createElement("span");
-  container.className = containerType === "cream"
-    ? "cream-jar"
-    : `product-bottle ${containerType === "oil" ? "oil-bottle" : "serum-bottle"}`;
-
-  if (containerType !== "cream") {
-    const cap = document.createElement("span");
-    cap.className = "bottle-cap";
-    container.append(cap);
-  } else {
-    const lid = document.createElement("span");
-    lid.className = "jar-lid";
-    container.append(lid);
-  }
-
-  const label = document.createElement("span");
-  label.className = containerType === "cream" ? "jar-label" : "bottle-label";
-  label.append(document.createTextNode(brand), document.createElement("br"));
-  const productLabel = document.createElement("small");
-  productLabel.textContent = productName;
-  label.append(productLabel);
-  container.append(label);
-  visual.append(container);
-
-  const badge = document.createElement("span");
-  badge.className = "product-badge";
-  badge.textContent = badgeText;
-  visual.append(badge);
-  return visual;
+  const product = productDetails[productId];
+  return product ? createProductImage(product) : null;
 }
 
 function renderProductDetail() {
@@ -746,13 +903,13 @@ function renderProductDetail() {
 
   document.title = `LUXE — ${product.name}`;
   document.querySelector("#detail-name").textContent = product.name;
-  document.querySelector("#detail-category").textContent = product.category;
+  document.querySelector("#detail-category").textContent = `${product.category} · ${product.brand}`;
   document.querySelector("#detail-size").textContent = product.size;
   document.querySelector("#detail-price").textContent = currency.format(product.price);
   document.querySelector("#detail-description").textContent = product.description;
-  document.querySelector("#detail-effects").textContent = product.effects;
-  document.querySelector("#detail-inci").textContent = product.inci;
-  document.querySelector("#detail-use").textContent = product.use;
+  document.querySelector("#detail-effects").textContent = product.description;
+  document.querySelector("#detail-inci").textContent = "Úplné zloženie (INCI) nájdete na obale produktu.";
+  document.querySelector("#detail-use").textContent = "Používajte podľa pokynov výrobcu uvedených na obale.";
 
   const addButton = document.querySelector("#detail-add-to-cart");
   addButton.dataset.productId = productId;
@@ -762,37 +919,29 @@ function renderProductDetail() {
 
   const gallery = document.querySelector("#product-gallery");
   const mainImage = document.querySelector("#product-gallery-main");
-  const sourceVisual = getProductVisual(productId);
-  if (!sourceVisual) return;
-  const views = [
-    { id: "front", label: "Celý produkt" },
-    { id: "detail", label: "Detail obalu" },
-    { id: "texture", label: "Detail produktu" }
-  ];
-
-  function showView(viewId) {
-    mainImage.replaceChildren(sourceVisual.cloneNode(true));
-    mainImage.dataset.galleryView = viewId;
+  function showView(imageIndex) {
+    mainImage.replaceChildren(createProductImage(product, product.images[imageIndex]));
+    mainImage.dataset.galleryView = String(imageIndex);
     gallery.querySelectorAll("[data-gallery-target]").forEach((button) => {
-      button.setAttribute("aria-pressed", String(button.dataset.galleryTarget === viewId));
+      button.setAttribute("aria-pressed", String(Number(button.dataset.galleryTarget) === imageIndex));
     });
   }
 
   gallery.replaceChildren();
-  views.forEach((view, index) => {
+  product.images.forEach((imageSource, index) => {
     const button = document.createElement("button");
     button.type = "button";
     button.className = "product-gallery-thumb";
-    button.dataset.galleryTarget = view.id;
-    button.setAttribute("aria-label", view.label);
+    button.dataset.galleryTarget = String(index);
+    button.setAttribute("aria-label", `Zobraziť fotografiu ${index + 1} produktu ${product.name}`);
     button.setAttribute("aria-pressed", String(index === 0));
-    const thumbnail = sourceVisual.cloneNode(true);
+    const thumbnail = createProductImage(product, imageSource);
     thumbnail.setAttribute("aria-hidden", "true");
     button.append(thumbnail);
-    button.addEventListener("click", () => showView(view.id));
+    button.addEventListener("click", () => showView(index));
     gallery.append(button);
   });
-  showView("front");
+  showView(0);
   layout.hidden = false;
   error.hidden = true;
 }
@@ -890,10 +1039,7 @@ function renderCheckout() {
     details.className = "checkout-item-details";
     const name = document.createElement("h3");
     name.textContent = item.name;
-    const fallbackSize = Object.prototype.hasOwnProperty.call(fallbackProductSizes, id)
-      ? fallbackProductSizes[id]
-      : "";
-    const size = productSizes.get(id) || fallbackSize;
+    const size = productSizes.get(id) || "";
     const meta = document.createElement("p");
     meta.textContent = `${size} · ${item.quantity} ks`;
     const price = document.createElement("strong");

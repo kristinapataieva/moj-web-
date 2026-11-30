@@ -1364,6 +1364,44 @@ button:focus-visible {
   overflow: hidden;
 }
 
+.product-image-visual {
+  background: #f0e9df;
+}
+
+.product-image-visual img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 1.25rem;
+  object-fit: contain;
+}
+
+.product-image-placeholder {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  padding: 1rem;
+  place-items: center;
+  color: #746b5f;
+  font-family: var(--serif);
+  font-size: clamp(0.9rem, 1.6vw, 1.4rem);
+  letter-spacing: 0.12em;
+  text-align: center;
+}
+
+.product-image-visual.has-product-image .product-image-placeholder {
+  display: none;
+}
+
+.cart-item-thumbnail .product-image-placeholder,
+.checkout-item-thumbnail .product-image-placeholder {
+  padding: 0.15rem;
+  font-family: var(--sans);
+  font-size: 0.38rem;
+  letter-spacing: 0;
+}
+
 .visual-serum {
   background: #f0e9df;
 }
