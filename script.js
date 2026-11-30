@@ -405,6 +405,7 @@ const productDetails = {
     size: "30 ml",
     price: 195,
     images: [
+      "img/produkt/продукты/la-mer-the-moisturizing-soft-cream-30ml.jpg.webp",
       "img/produkt/продукты/i-061400-the-moisturizing-soft-cream-15ml-1-940.webp",
       "img/produkt/продукты/lm_prod_104371_EMEA_4x5_1.png.avif"
     ],
@@ -490,7 +491,10 @@ const productDetails = {
     categoryKey: "oci",
     size: "6,5 ml",
     price: 37,
-    images: ["img/produkt/продукты/lancome-hypnose-drama-laohyd011.jpg.avif"],
+    images: [
+      "img/produkt/продукты/lancome-hypnose-drama-laohyd011.jpg.avif",
+      "img/produkt/продукты/Lancome-Mascara-Waterproof-Hypnose-Drama-Waterproof-01_Excessive_Black-000-3605532202945.jpg"
+    ],
     description: "Riasenka okamžite zahusťuje a natáča mihalnice od korienkov po končeky pre elegantný a otvorený pohľad."
   },
   "armani-luminous-silk": {
@@ -580,7 +584,10 @@ const productDetails = {
     categoryKey: "pery",
     size: "3,3 g",
     price: 62,
-    images: ["img/produkt/продукты/main.thgimages.com.webp"],
+    images: [
+      "img/produkt/продукты/tom-ford-3111-5834992-2.jpg.webp",
+      "img/produkt/продукты/main.thgimages.com.webp"
+    ],
     description: "Luxusný rúž so saténovo matným finišom ponúka vysoké krytie jedným ťahom a komfortné celodenné nosenie."
   },
   "sisley-nutritive-lip-balm": {
