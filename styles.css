@@ -626,7 +626,7 @@ button:focus-visible {
 
 .projects {
   padding-top: clamp(6rem, 11vw, 10rem);
-  padding-bottom: clamp(6.5rem, 11vw, 10rem);
+  padding-bottom: 2.25rem;
 }
 
 .catalog-page {
@@ -2430,7 +2430,7 @@ button:focus-visible {
   }
 
   .projects {
-    padding-block: 5.5rem;
+    padding: 5.5rem 0 2.25rem;
   }
 
   .section-heading {
@@ -2995,7 +2995,7 @@ button:focus-visible {
 }
 
 .reviews {
-  padding-block: clamp(4rem, 8vw, 7rem);
+  padding: 2.25rem 0 clamp(4rem, 8vw, 7rem);
 }
 
 .reviews-heading {
