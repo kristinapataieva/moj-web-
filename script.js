@@ -663,7 +663,6 @@ function createProductImage(product, imageSource = product.images[0]) {
 
   const placeholder = document.createElement("span");
   placeholder.className = "product-image-placeholder";
-  placeholder.textContent = product.brand;
   placeholder.setAttribute("aria-hidden", "true");
   visual.append(placeholder);
 
