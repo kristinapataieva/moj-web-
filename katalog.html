@@ -84,6 +84,15 @@
         </div>
       </div>
 
+      <nav class="catalog-category-filters" aria-label="Kategórie produktov">
+        <button type="button" data-product-category="all" aria-pressed="true">Všetky produkty</button>
+        <button type="button" data-product-category="plet" aria-pressed="false">Starostlivosť o pleť</button>
+        <button type="button" data-product-category="oci" aria-pressed="false">Kozmetika na oči</button>
+        <button type="button" data-product-category="tvar" aria-pressed="false">Kozmetika na tvár</button>
+        <button type="button" data-product-category="pery" aria-pressed="false">Na pery</button>
+        <button type="button" data-product-category="obocie" aria-pressed="false">Obočie</button>
+      </nav>
+
       <div class="product-grid catalog-page-grid" id="product-grid">
         <article class="product-card" data-reveal data-search="serum rozjasnujuce vitamin c ziara">
           <div class="product-visual visual-serum" aria-hidden="true"><span class="product-bottle serum-bottle"><span class="bottle-cap"></span><span class="bottle-label">LUXE<br><small>GLOW SERUM</small></span></span><span class="product-badge">Bestseller</span></div>
@@ -132,6 +141,10 @@
           <div class="product-info"><div><p class="product-category">MASKA <span>·</span> LUXE</p><h3>Čistiaca pleťová maska</h3><p class="product-size">75 ml</p></div><span class="product-price">32,00 €</span></div>
           <button class="add-to-cart" type="button" data-product-id="clear-mask" data-product-name="Čistiaca pleťová maska" data-product-price="32" aria-label="Pridať Čistiacu pleťovú masku do košíka">Rýchlo pridať <span aria-hidden="true">+</span></button>
         </article>
+      </div>
+      <div class="catalog-empty" id="catalog-empty" role="status" hidden>
+        <p>V tejto kategórii zatiaľ nie sú produkty.</p>
+        <button class="text-link" type="button" id="catalog-show-all">Zobraziť všetky produkty <span aria-hidden="true">→</span></button>
       </div>
       <p class="search-results" id="search-results" role="status" aria-live="polite"></p>
     </section>

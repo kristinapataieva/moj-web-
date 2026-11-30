@@ -13,7 +13,21 @@ document.body.insertAdjacentHTML("beforeend", `
       <button class="icon-button" type="button" data-dialog-close aria-label="Zavrieť menu"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
     </div>
     <nav class="site-menu-links" aria-label="Hlavná navigácia">
-      <a href="katalog.html">Katalóg</a>
+      <div class="site-menu-catalog">
+        <button class="site-menu-catalog-toggle" type="button" data-catalog-menu-toggle aria-expanded="false" aria-controls="site-menu-categories">
+          <span>Katalóg</span><span class="site-menu-chevron" aria-hidden="true">▾</span>
+        </button>
+        <div class="site-menu-categories" id="site-menu-categories" aria-hidden="true" inert>
+          <div class="site-menu-categories-inner">
+            <a href="katalog.html">Všetky produkty</a>
+            <a href="katalog.html?kategoria=plet">Starostlivosť o pleť</a>
+            <a href="katalog.html?kategoria=oci">Kozmetika na oči</a>
+            <a href="katalog.html?kategoria=tvar">Kozmetika na tvár</a>
+            <a href="katalog.html?kategoria=pery">Na pery</a>
+            <a href="katalog.html?kategoria=obocie">Obočie</a>
+          </div>
+        </div>
+      </div>
       <a href="${homeSectionLink("o-spolocnosti")}">O spoločnosti</a>
       <a href="${homeSectionLink("recenzie")}">Recenzie zákazníkov</a>
       <a href="#kontakty">Kontakt</a>
@@ -92,6 +106,15 @@ if (menuTrigger && menuDialog) {
     link.addEventListener("click", () => menuDialog.close());
   });
 }
+
+const catalogMenuToggle = menuDialog.querySelector("[data-catalog-menu-toggle]");
+const catalogMenuCategories = menuDialog.querySelector("#site-menu-categories");
+catalogMenuToggle?.addEventListener("click", () => {
+  const isExpanded = catalogMenuToggle.getAttribute("aria-expanded") !== "true";
+  catalogMenuToggle.setAttribute("aria-expanded", String(isExpanded));
+  catalogMenuCategories.inert = !isExpanded;
+  catalogMenuCategories.setAttribute("aria-hidden", String(!isExpanded));
+});
 
 const reviewForm = document.querySelector("#review-form");
 const allReviewsList = document.querySelector("#all-reviews-list");
@@ -362,6 +385,10 @@ const searchForm = document.querySelector("#product-search");
 const searchInput = document.querySelector("#search-input");
 const productCards = [...document.querySelectorAll(".product-card")];
 const searchResults = document.querySelector("#search-results");
+const categoryFilterButtons = [...document.querySelectorAll("[data-product-category]")];
+const catalogEmpty = document.querySelector("#catalog-empty");
+const catalogShowAll = document.querySelector("#catalog-show-all");
+let activeProductCategory = "all";
 
 const productDetails = {
   "glow-serum": {
@@ -446,9 +473,21 @@ const productDetails = {
   }
 };
 
+const productCategories = {
+  "glow-serum": "plet",
+  "daily-cream": "plet",
+  "calming-oil": "plet",
+  "night-cream": "plet",
+  "hydra-tonic": "plet",
+  "lip-balm": "pery",
+  "body-butter": "plet",
+  "clear-mask": "plet"
+};
+
 productCards.forEach((card) => {
   const productId = card.querySelector(".add-to-cart")?.dataset.productId;
   if (!productId) return;
+  if (productCategories[productId]) card.dataset.category = productCategories[productId];
 
   const visual = card.querySelector(".product-visual");
   const title = card.querySelector(".product-info h3");
@@ -475,11 +514,13 @@ function normalizeText(value) {
 }
 
 function filterProducts() {
-  const query = normalizeText(searchInput.value.trim());
+  const query = normalizeText(searchInput?.value.trim() || "");
   let visibleCount = 0;
 
   productCards.forEach((card) => {
-    const matches = normalizeText(`${card.dataset.search || ""} ${card.textContent}`).includes(query);
+    const matchesQuery = normalizeText(`${card.dataset.search || ""} ${card.textContent}`).includes(query);
+    const matchesCategory = activeProductCategory === "all" || card.dataset.category === activeProductCategory;
+    const matches = matchesQuery && matchesCategory;
     card.hidden = !matches;
     if (matches) visibleCount += 1;
   });
@@ -489,7 +530,45 @@ function filterProducts() {
       ? "Nenašli sa žiadne produkty."
       : `Počet nájdených produktov: ${visibleCount}.`
     : "";
+  if (catalogEmpty) {
+    const categoryHasProducts = productCards.some((card) => card.dataset.category === activeProductCategory);
+    catalogEmpty.hidden = activeProductCategory === "all" || categoryHasProducts;
+  }
 }
+
+function setProductCategory(category, updateUrl = true) {
+  activeProductCategory = category;
+  categoryFilterButtons.forEach((button) => {
+    button.setAttribute("aria-pressed", String(button.dataset.productCategory === category));
+  });
+
+  if (updateUrl && categoryFilterButtons.length) {
+    const url = new URL(window.location.href);
+    if (category === "all") url.searchParams.delete("kategoria");
+    else url.searchParams.set("kategoria", category);
+    window.history.pushState({}, "", `${url.pathname}${url.search}${url.hash}`);
+  }
+
+  filterProducts();
+}
+
+if (categoryFilterButtons.length) {
+  const categoryFromUrl = new URLSearchParams(window.location.search).get("kategoria");
+  const hasCategory = categoryFilterButtons.some((button) => button.dataset.productCategory === categoryFromUrl);
+  setProductCategory(hasCategory ? categoryFromUrl : "all", false);
+
+  categoryFilterButtons.forEach((button) => {
+    button.addEventListener("click", () => setProductCategory(button.dataset.productCategory));
+  });
+
+  window.addEventListener("popstate", () => {
+    const category = new URLSearchParams(window.location.search).get("kategoria");
+    const isValidCategory = categoryFilterButtons.some((button) => button.dataset.productCategory === category);
+    setProductCategory(isValidCategory ? category : "all", false);
+  });
+}
+
+catalogShowAll?.addEventListener("click", () => setProductCategory("all"));
 
 if (searchForm) {
   searchForm.addEventListener("submit", (event) => {
@@ -510,8 +589,8 @@ if (searchInput) searchInput.addEventListener("input", filterProducts);
 const initialSearchQuery = new URLSearchParams(window.location.search).get("q");
 if (searchInput && initialSearchQuery) {
   searchInput.value = initialSearchQuery;
-  filterProducts();
 }
+filterProducts();
 
 const cart = new Map();
 const productVisuals = new Map(productCards.flatMap((card) => {

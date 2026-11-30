@@ -1225,6 +1225,62 @@ button:focus-visible {
   row-gap: 3rem;
 }
 
+.catalog-category-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.2rem;
+  margin-bottom: 2rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.catalog-category-filters button {
+  padding: 0.7rem 0 0.8rem;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  font: inherit;
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.catalog-category-filters button[aria-pressed="true"] {
+  border-bottom-color: var(--ink);
+  color: var(--ink);
+}
+
+.catalog-category-filters button:hover {
+  color: var(--ink);
+}
+
+.catalog-empty {
+  display: grid;
+  justify-items: start;
+  gap: 0.4rem;
+  margin: 2rem 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.catalog-empty[hidden] {
+  display: none;
+}
+
+.catalog-empty p {
+  margin: 0;
+}
+
+.catalog-empty .text-link {
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  font: inherit;
+  font-size: 10px;
+}
+
 .catalog-page-grid .product-visual {
   min-height: 190px;
 }
@@ -3193,6 +3249,68 @@ button:focus-visible {
 
 .site-menu-links {
   display: grid;
+}
+
+.site-menu-catalog {
+  border-bottom: 1px solid var(--line);
+}
+
+.site-menu-catalog-toggle {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  font: inherit;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+.site-menu-catalog-toggle:hover {
+  color: var(--muted);
+}
+
+.site-menu-chevron {
+  font-size: 12px;
+  transition: transform 220ms ease;
+}
+
+.site-menu-catalog-toggle[aria-expanded="true"] .site-menu-chevron {
+  transform: rotate(180deg);
+}
+
+.site-menu-categories {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition: grid-template-rows 240ms ease, visibility 0s linear 240ms;
+}
+
+.site-menu-catalog-toggle[aria-expanded="true"] + .site-menu-categories {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  transition: grid-template-rows 240ms ease;
+}
+
+.site-menu-categories-inner {
+  min-height: 0;
+  overflow: hidden;
+  padding-left: 0.8rem;
+}
+
+.site-menu-links .site-menu-categories-inner a {
+  display: block;
+  padding: 0.65rem 0;
+  border: 0;
+  color: var(--muted);
+  font-size: 9px;
+  letter-spacing: 0.08em;
 }
 
 .site-menu-links a {
