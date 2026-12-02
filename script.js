@@ -781,7 +781,10 @@ function createProductCard(productId) {
   addButton.append(document.createTextNode("Pridať do košíka "), Object.assign(document.createElement("span"), { textContent: "+" }));
   addButton.lastElementChild.setAttribute("aria-hidden", "true");
 
-  card.append(visualLink, info, addButton);
+  const cardMain = document.createElement("div");
+  cardMain.className = "product-card-main";
+  cardMain.append(visualLink, info);
+  card.append(cardMain, addButton);
   return card;
 }
 

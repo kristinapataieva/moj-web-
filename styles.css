@@ -1401,7 +1401,18 @@ button:focus-visible {
 }
 
 .product-card {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
   min-width: 0;
+}
+
+.product-card-main {
+  flex: 0 0 auto;
+}
+
+.product-card > .add-to-cart {
+  margin-top: auto;
 }
 
 .product-visual-link {
