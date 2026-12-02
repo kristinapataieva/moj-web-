@@ -215,27 +215,35 @@ button:focus-visible {
   margin: 0.8rem 0 1.7rem;
 }
 
-.product-detail-variant label {
+.product-variant-label {
+  margin: 0;
   color: var(--muted);
   font-size: 9px;
   letter-spacing: 0.12em;
 }
 
-.product-detail-variant select {
-  min-width: 120px;
-  padding: 0.65rem 2rem 0.65rem 0.75rem;
+.product-variant-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.product-variant-button {
+  min-width: 76px;
+  padding: 0.65rem 0.8rem;
   border: 1px solid var(--line);
   border-radius: 0;
-  background: #fff;
+  background: var(--paper);
   color: var(--ink);
   font: inherit;
   font-size: 12px;
+  cursor: pointer;
 }
 
-.product-detail-variant select:disabled {
-  appearance: none;
-  padding-right: 0.75rem;
-  color: var(--muted);
+.product-variant-button[aria-pressed="true"] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
 }
 
 .product-detail-description,
@@ -1416,21 +1424,23 @@ button:focus-visible {
 }
 
 .product-image-visual {
-  background: #ffffff;
+  background: #fff;
 }
 
 .product-image-visual img {
   position: absolute;
   inset: 0;
+  display: block;
   width: 100%;
   height: 100%;
   padding: 16px;
   object-fit: contain;
+  object-position: center;
   mix-blend-mode: multiply;
 }
 
-.product-card .product-image-estee-lauder-anr {
-  transform: translateY(-6px) scale(0.86);
+.product-card img.product-image-estee-lauder-anr {
+  transform: translateY(-4px) scale(0.82) !important;
   transform-origin: center center;
 }
 

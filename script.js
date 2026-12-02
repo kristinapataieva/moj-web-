@@ -403,11 +403,17 @@ const productDetails = {
     category: "Starostlivosť o pleť",
     categoryKey: "plet",
     size: "30 ml",
-    price: 195,
+    price: 226,
     images: [
       "img/produkt/продукты/la-mer-the-moisturizing-soft-cream-30ml.jpg.webp",
       "img/produkt/продукты/i-061400-the-moisturizing-soft-cream-15ml-1-940.webp",
       "img/produkt/продукты/lm_prod_104371_EMEA_4x5_1.png.avif"
+    ],
+    variants: [
+      { size: "15 ml", price: 149 },
+      { size: "30 ml", price: 226 },
+      { size: "60 ml", price: 431 },
+      { size: "100 ml", price: 640 }
     ],
     description: "Luxusný hydratačný krém s hodvábnou textúrou intenzívne vyživuje pokožku, posilňuje jej bariéru a dodáva jej jemnosť."
   },
@@ -418,17 +424,18 @@ const productDetails = {
     categoryKey: "plet",
     size: "30 ml",
     price: 98,
-    images: ["img/produkt/продукты/qIxqVR1185792-0-global.jpg.avif"],
+    images: [
+      "img/produkt/продукты/ELY261_in_xl.jpg",
+      "img/produkt/продукты/qIxqVR1185792-0-global.jpg.avif"
+    ],
     variants: [
       {
         size: "30 ml",
-        price: 98,
-        images: ["img/produkt/продукты/qIxqVR1185792-0-global.jpg.avif"]
+        price: 98
       },
       {
         size: "50 ml",
-        price: 149,
-        images: ["img/produkt/продукты/qIxqVR1185792-0-global.jpg.avif"]
+        price: 149
       }
     ],
     description: "Sérum posilňuje kožnú bariéru, zjednocuje textúru pleti a navracia jej zdravý jas a pružnosť."
@@ -439,8 +446,18 @@ const productDetails = {
     category: "Starostlivosť o pleť",
     categoryKey: "plet",
     size: "30 ml",
-    price: 104,
-    images: ["img/produkt/продукты/prd-front-74312-2000x2000.jpg.avif"],
+    price: 88,
+    images: [
+      "img/produkt/продукты/prd-front-74312-2000x2000.jpg.avif",
+      "img/produkt/продукты/TjLnzJ1218730-1-global.jpg.avif",
+      "img/produkt/продукты/JjEN8B1218730-2-global.jpg.webp",
+      "img/produkt/продукты/cg9hvv1218730-7-global.jpg"
+    ],
+    variants: [
+      { size: "15 ml", price: 52.95 },
+      { size: "30 ml", price: 88 },
+      { size: "75 ml", price: 184 }
+    ],
     description: "Ľahký pleťový olej spája silu medu a materskej kašičky, rýchlo sa vstrebáva a zanecháva pleť vyplnenú a hebkú."
   },
   "shiseido-sun-protector": {
@@ -450,7 +467,11 @@ const productDetails = {
     categoryKey: "plet",
     size: "50 ml",
     price: 49,
-    images: ["img/produkt/продукты/prd-front-73234-2000x2000.jpg.avif"],
+    images: [
+      "img/produkt/продукты/prd-front-73234-2000x2000.jpg.avif",
+      "img/produkt/продукты/expert-sun-protector-cream-spf-50___250411.jpg.webp",
+      "img/produkt/продукты/expert-sun-protector-cream-spf-50___250411.jpg-2.webp"
+    ],
     description: "Ochranný krém s SPF50+ vytvára neviditeľný štít proti UV žiareniu a zároveň udržiava pleť hydratovanú počas celého dňa."
   },
   "ysl-lash-clash": {
@@ -1038,19 +1059,22 @@ function renderProductDetail() {
 
   const gallery = document.querySelector("#product-gallery");
   const mainImage = document.querySelector("#product-gallery-main");
-  const variantSelect = document.querySelector("#detail-variant");
+  const variantOptions = document.querySelector("#detail-variant-options");
   const variants = product.variants || [{
     size: product.size,
     price: product.price,
     images: product.images
   }];
-  variantSelect.replaceChildren(...variants.map((variant, index) => {
-    const option = document.createElement("option");
-    option.value = String(index);
-    option.textContent = variant.size;
-    return option;
-  }));
-  variantSelect.disabled = variants.length < 2;
+  const variantButtons = variants.map((variant, index) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "product-variant-button";
+    button.textContent = variant.size;
+    button.setAttribute("aria-pressed", "false");
+    button.addEventListener("click", () => selectVariant(index));
+    return button;
+  });
+  variantOptions.replaceChildren(...variantButtons);
 
   let activeImages = product.images;
   function showView(imageIndex) {
@@ -1063,11 +1087,15 @@ function renderProductDetail() {
 
   function selectVariant(index) {
     const variant = variants[index];
+    if (!variant) return;
+
     activeImages = variant.images?.length ? variant.images : product.images;
     document.querySelector("#detail-price").textContent = currency.format(variant.price);
     addButton.dataset.productPrice = String(variant.price);
     addButton.dataset.productSize = variant.size;
-    variantSelect.value = String(index);
+    variantButtons.forEach((button, buttonIndex) => {
+      button.setAttribute("aria-pressed", String(buttonIndex === index));
+    });
 
     gallery.replaceChildren();
     activeImages.forEach((imageSource, imageIndex) => {
@@ -1085,11 +1113,8 @@ function renderProductDetail() {
     });
     showView(0);
   }
-
-  variantSelect.addEventListener("change", () => {
-    selectVariant(Number(variantSelect.value));
-  });
-  selectVariant(0);
+  const defaultVariantIndex = variants.findIndex((variant) => variant.size === product.size);
+  selectVariant(defaultVariantIndex === -1 ? 0 : defaultVariantIndex);
   layout.hidden = false;
   error.hidden = true;
 }
