@@ -215,11 +215,47 @@ button:focus-visible {
   margin: 0.8rem 0 1.7rem;
 }
 
+.product-shade-picker {
+  display: grid;
+  justify-items: start;
+  gap: 0.55rem;
+  margin: 1.25rem 0 0.9rem;
+}
+
+.product-shade-picker[hidden] {
+  display: none;
+}
+
 .product-variant-label {
   margin: 0;
   color: var(--muted);
   font-size: 9px;
   letter-spacing: 0.12em;
+}
+
+.product-shade-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.product-shade-swatch {
+  position: relative;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 1px solid rgba(23, 23, 23, 0.2);
+  border-radius: 50%;
+  background: var(--shade-color);
+  cursor: pointer;
+}
+
+.product-shade-swatch[aria-pressed="true"]::after {
+  position: absolute;
+  inset: -4px;
+  border: 1px solid var(--ink);
+  border-radius: 50%;
+  content: "";
 }
 
 .product-variant-options {
