@@ -12,5 +12,10 @@ contactForm?.addEventListener("submit", (event) => {
 });
 
 document.querySelector("#reserve-button")?.addEventListener("click", () => {
-  openTableReservation();
+  const messageField = document.querySelector("#contact-message");
+  document.querySelector("#contact-form")?.scrollIntoView({ behavior: "smooth", block: "center" });
+  if (messageField) {
+    messageField.value = "Dobrý deň, chcel(a) by som si rezervovať stôl.";
+    messageField.focus({ preventScroll: true });
+  }
 });

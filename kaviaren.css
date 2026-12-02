@@ -67,10 +67,10 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .section-heading h2 em, .story-copy h2 em, .visit-intro h2 em, .contact-copy h2 em { color: var(--pine); font-weight: 400; }
 .heading-note { max-width: 340px; margin: 0 0 .4rem; color: var(--muted); font-size: 13px; line-height: 1.8; }
 .drink-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.2rem; }
-.drink-card { min-width: 0; }
+.drink-card { display: block; min-width: 0; color: inherit; }
 .drink-image-link { position: relative; display: block; aspect-ratio: .88; overflow: hidden; background: #d9d4c7; }
 .drink-image-link img { width: 100%; height: 100%; object-fit: cover; transition: transform 450ms cubic-bezier(.2,.65,.3,1); }
-.drink-image-link:hover img { transform: scale(1.045); }
+.drink-card:hover .drink-image-link img, .drink-card:focus-visible .drink-image-link img { transform: scale(1.045); }
 .drink-index { position: absolute; right: .75rem; bottom: .7rem; display: grid; width: 32px; height: 32px; place-items: center; background: var(--citron); color: var(--ink); font-size: 10px; font-weight: 700; }
 .drink-info { display: flex; align-items: start; justify-content: space-between; gap: .5rem; padding-top: .95rem; }
 .drink-type { margin: 0; color: var(--muted); font-size: 9px; letter-spacing: .1em; text-transform: uppercase; }
