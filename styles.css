@@ -2770,12 +2770,11 @@ button:focus-visible {
     min-height: 90px;
   }
 
-  .about-stamp {
+  .about-brand-logo {
     top: -1.5rem;
     right: 4%;
     left: auto;
     width: 95px;
-    font-size: 3rem;
   }
 
   .about-copy h2,
@@ -3193,25 +3192,16 @@ button:focus-visible {
   }
 }
 
-.about-stamp {
+.about-brand-logo {
   position: absolute;
   top: 25%;
   left: 18%;
-  display: grid;
+  display: block;
   width: clamp(120px, 18vw, 230px);
+  max-width: 240px;
   aspect-ratio: 1;
-  place-content: center;
-  border: 1px solid rgba(167, 134, 97, 0.55);
-  border-radius: 50%;
-  color: #9b7955;
-  font-family: var(--serif);
-  font-size: clamp(3rem, 8vw, 6rem);
-  line-height: 0.8;
-  text-align: center;
-}
-
-.about-stamp span {
-  font-size: 0.45em;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 18px rgba(23, 23, 23, 0.08));
 }
 
 .about-copy {
@@ -3607,12 +3597,11 @@ button:focus-visible {
     min-height: 190px;
   }
 
-  .about-stamp {
+  .about-brand-logo {
     top: -1.5rem;
     right: 4%;
     left: auto;
     width: 95px;
-    font-size: 3rem;
   }
 
   .contact {
