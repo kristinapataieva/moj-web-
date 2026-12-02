@@ -696,6 +696,159 @@ const productDetails = {
   }
 };
 
+const productDetailContent = {
+  "estee-lauder-anr": {
+    description: "Ľahké nočné sérum s hodvábnym sklzom sa rýchlo vstrebáva a zanecháva pleť hladkú, pružnú a sviežo rozjasnenú. Vhodné ako hydratačný krok pre všetky typy pleti; pri pravidelnom používaní podporuje upravený a oddýchnutý vzhľad.",
+    ingredients: ["Hyaluronát sodný pomáha udržiavať hydratáciu.", "Antioxidačné zložky, napríklad tokoferol, pomáhajú chrániť pred vysušujúcimi vplyvmi prostredia.", "Fermentované a upokojujúce zložky podporujú komfort pleti."],
+    inci: "Aqua, Bifida Ferment Lysate, Methyl Gluceth-20, Propanediol, PEG-8, Bis-PEG-18 Methyl Ether Dimethyl Silane, Glycereth-26, Butylene Glycol, Sodium Hyaluronate, Tocopheryl Acetate, Caffeine, Yeast Extract, Carbomer, Tromethamine, Phenoxyethanol.",
+    use: ["Ráno a večer naneste niekoľko kvapiek na čistú, suchú pleť tváre a krku.", "Jemne vklepte a vyhnite sa bezprostrednému okoliu očí.", "Pokračujte hydratačným krémom; ráno zakončite širokospektrálnym SPF."]
+  },
+  "la-mer-soft-cream": {
+    description: "Zamatovo hebký krém sa pri rozotieraní mení na príjemnú, výživnú vrstvu bez ťažkého finišu. Pleť zanecháva vláčnu, komfortnú a opticky hladšiu; hodí sa najmä vtedy, keď potrebuje viac hydratácie a ochrany pred pocitom suchosti.",
+    ingredients: ["Glycerín a emolienty pomáhajú zjemniť a hydratovať.", "Algae Extract a antioxidanty podporujú komfort a ochranu pred vysušovaním.", "Minerálne a rastlinné oleje zanechávajú na pleti ochranný, hebký film."],
+    inci: "Aqua, Glycerin, Cyclopentasiloxane, Butyrospermum Parkii Butter, Algae Extract, Mineral Oil, Hydrogenated Vegetable Oil, Isocetyl Stearoyl Stearate, Petrolatum, Dimethicone, Cholesterol, Tocopheryl Succinate, Stearic Acid, Phenoxyethanol, Fragrance.",
+    use: ["Po sére naberte malé množstvo krému.", "Zohrejte ho medzi prstami a jemne pritlačte na tvár a krk.", "Používajte ráno alebo večer; cez deň doplňte SPF."]
+  },
+  "lancome-genifique": {
+    description: "Ľahké, rýchlo vstrebateľné sérum vytvára hladký podklad pre ďalšie kroky starostlivosti. Pleť pôsobí hydratovanejšie, jemnejšie a sviežejšie; komfortná textúra je vhodná aj pod denný krém či make-up.",
+    ingredients: ["Glycerín a butylénglykol pomáhajú viazať vlhkosť.", "Fermentované zložky a adenozín podporujú hladší vzhľad pleti.", "Hyaluronát sodný prispieva k pocitu pružnosti a hydratácie."],
+    inci: "Aqua, Glycerin, Alcohol Denat., Butylene Glycol, Bifida Ferment Lysate, Propanediol, Hydroxyethylpiperazine Ethane Sulfonic Acid, Sodium Hyaluronate, Adenosine, Tocopherol, Carbomer, Sodium Hydroxide, Phenoxyethanol, Chlorphenesin.",
+    use: ["Ráno a večer aplikujte jednu až dve dávky na vyčistenú pleť.", "Rozotrite po tvári a krku, vynechajte očné okolie.", "Po vstrebaní naneste krém; ráno použite aj SPF."]
+  },
+  "guerlain-abeille-royale-oil": {
+    description: "Vodnatý pleťový olej spája ľahký sklz séra s výživným pocitom olejovej starostlivosti. Po vstrebaní zanecháva pleť hebkú a pružnú bez výrazne mastného finišu; pred použitím fľaštičku jemne pretrepte.",
+    ingredients: ["Med a včelie produkty sú známe ako zjemňujúce a kondicionačné zložky.", "Glycerín podporuje hydratáciu.", "Rastlinné oleje a tokoferol zlepšujú pocit hebkosti a komfortu."],
+    inci: "Aqua, Glycerin, Propanediol, Squalane, Caprylic/Capric Triglyceride, Mel Extract, Royal Jelly Extract, Helianthus Annuus Seed Oil, Alcohol, Tocopherol, Parfum, Carbomer, Sodium Hydroxide, Phenoxyethanol.",
+    use: ["Pred aplikáciou fľaštičku pretrepte, aby sa fázy spojili.", "Ráno alebo večer vmasírujte niekoľko kvapiek do čistej pleti tváre a krku.", "Pokračujte krémom; pri citlivosti najskôr vyskúšajte na malej ploche."]
+  },
+  "shiseido-sun-protector": {
+    description: "Ľahký ochranný krém sa rovnomerne rozotiera a zanecháva pohodlný, hydratovaný finiš. SPF 50+ pomáha chrániť pred UVB a UVA žiarením pri správnom a dostatočne výdatnom nanesení; nenahrádza tieň ani ochranný odev.",
+    ingredients: ["UV filtre pomáhajú znižovať pôsobenie UVA a UVB žiarenia.", "Glycerín a butylénglykol prispievajú k hydratovanému pocitu.", "Dimetikón pomáha vytvoriť hladký, komfortný film."],
+    inci: "Aqua, Glycerin, Alcohol, Butylene Glycol, Octocrylene, Ethylhexyl Methoxycinnamate, Butyl Methoxydibenzoylmethane, Silica, Dimethicone, Tocopherol, Sodium Hyaluronate, Acrylates Copolymer, Parfum, Phenoxyethanol.",
+    use: ["Ako posledný krok rannej starostlivosti naneste štedré a rovnomerné množstvo na tvár a krk.", "Aplikujte pred pobytom na slnku; malé množstvo výrazne znižuje deklarovanú ochranu.", "Obnovujte pravidelne, najmä po kúpaní, potení alebo osušení uterákom."]
+  },
+  "ysl-lash-clash": {
+    description: "Krémová, sýto pigmentovaná textúra obaľuje mihalnice a umožňuje vrstviť výrazný objem od prirodzeného po dramatický. Kefka pomáha rozčesať a nadvihnúť riasy bez potreby zložitej techniky.",
+    ingredients: ["Vosky pomáhajú vytvárať objem a priľnavosť.", "Filmotvorné polyméry podporujú výdrž.", "Čierne pigmenty dodávajú intenzívnu farbu."],
+    inci: "Aqua, Cera Alba, Copernicia Cerifera Cera, Paraffin, Stearic Acid, Palmitic Acid, Acacia Senegal Gum, VP/Eicosene Copolymer, Aminomethyl Propanediol, Glycerin, Panthenol, Silica, CI 77499, Phenoxyethanol.",
+    use: ["Kefku priložte ku korienkom horných mihalníc.", "Kľukatým pohybom ťahajte ku končekom; podľa želaného objemu pridajte ďalšiu vrstvu.", "Pred odlíčením nechajte odličovač na mihalniciach chvíľu pôsobiť a jemne zotrite."]
+  },
+  "dior-diorshow-liner": {
+    description: "Tekutá linka s presným hrotom vytvára jemnú líniu aj výrazné grafické zakončenie. Pigment sa nanáša rovnomerne a po zaschnutí zvýrazní tvar oka čistým, uhladeným finišom.",
+    ingredients: ["Filmotvorné polyméry pomáhajú linke priľnúť k viečku.", "Čierne pigmenty zaisťujú sýty odtieň.", "Voda a zvlhčovadlá uľahčujú plynulú aplikáciu."],
+    inci: "Aqua, Styrene/Acrylates/Ammonium Methacrylate Copolymer, Butylene Glycol, Alcohol Denat., Silica, Acrylates Copolymer, Aminomethyl Propanediol, Sodium Laureth-12 Sulfate, Phenoxyethanol, CI 77499.",
+    use: ["Na čistom a suchom viečku veďte hrot od vnútorného kútika pozdĺž línie rias.", "Pre výraznejší vzhľad linku pri vonkajšom kútiku jemne rozšírte.", "Po použití hrot očistite a výrobok pevne uzavrite."]
+  },
+  "tom-ford-eye-color-quad": {
+    description: "Štyri harmonicky zladené odtiene umožňujú vytvoriť jemné denné líčenie aj dymový večerný pohľad. Púdrová textúra sa ľahko vrství a mieša, aby prechody pôsobili uhladene.",
+    ingredients: ["Sľuda a minerálne pigmenty vytvárajú farebný a svetelný efekt.", "Dimetikón zlepšuje sklz a priľnavosť.", "Zmäkčujúce estery podporujú hladké nanášanie."],
+    inci: "Talc, Mica, Synthetic Fluorphlogopite, Dimethicone, Magnesium Stearate, Silica, Caprylic/Capric Triglyceride, Zinc Stearate, Phenoxyethanol, Tin Oxide, CI 77891, CI 77491, CI 77492, CI 77499.",
+    use: ["Svetlý odtieň naneste na celé viečko alebo pod obočie.", "Stredným tónom zvýraznite záhyb a tmavším vonkajší kútik.", "Trblietavý odtieň jemne pritlačte prstom na stred viečka; používajte čisté štetce."]
+  },
+  "chanel-ombre-premiere-laque": {
+    description: "Tekutý očný tieň zanecháva na viečku hladký, žiarivý farebný závoj. Vrstvením možno dosiahnuť jemný denný lesk aj sýtejší večerný efekt; po zaschnutí pôsobí upravene a komfortne.",
+    ingredients: ["Pigmenty a sľuda dodávajú farbu a perleťový odlesk.", "Filmotvorné zložky podporujú priľnutie k viečku.", "Zmäkčujúce emolienty uľahčujú rovnomerné rozotretie."],
+    inci: "Aqua, Mica, Butylene Glycol, Glycerin, Synthetic Fluorphlogopite, Isododecane, Acrylates Copolymer, Silica, Dimethicone, Tin Oxide, Phenoxyethanol, CI 77891, CI 77491, CI 77499.",
+    use: ["Aplikátorom naneste malé množstvo na čisté viečko.", "Prstom alebo štetcom rýchlo rozotrite okraje, kým je textúra vlhká.", "Pre intenzívnejší efekt nechajte vrstvu zaschnúť a naneste ďalšiu."]
+  },
+  "lancome-hypnose-drama": {
+    description: "Krémová riasenka zvýrazňuje mihalnice sýtym pigmentom a vrstvením vytvára plnší, dramatickejší vzhľad. Kefka pomáha pokryť riasy od korienkov po končeky a oddeliť ich pri starostlivej aplikácii.",
+    ingredients: ["Vosky dodávajú textúre krémovosť a objem.", "Filmotvorné polyméry podporujú priľnavosť.", "Panthenol a glycerín pomáhajú udržať pružný pocit mihalníc."],
+    inci: "Aqua, Paraffin, Cera Alba, Copernicia Cerifera Cera, Stearic Acid, Acacia Senegal Gum, Palmitic Acid, VP/Eicosene Copolymer, Glycerin, Panthenol, Aminomethyl Propanediol, Silica, CI 77499, Phenoxyethanol.",
+    use: ["Kefku umiestnite ku korienkom mihalníc a ťahajte smerom nahor.", "Druhú vrstvu naneste pred zaschnutím prvej, aby ste dosiahli plnší efekt.", "Večer odlíčte prípravkom na očný make-up bez šúchania."]
+  },
+  "armani-luminous-silk": {
+    description: "Tekutý make-up s ľahko rozotierateľnou textúrou vytvára prirodzene žiarivý, zjednotený vzhľad. Krytie možno postupne vrstviť na miestach, kde je potrebné, bez pocitu ťažkej masky.",
+    ingredients: ["Zmäkčujúce estery a silikóny podporujú hodvábny sklz.", "Glycerín pomáha zachovať komfort.", "Minerálne pigmenty zjednocujú vzhľad tónu pleti."],
+    inci: "Aqua, Dimethicone, Isododecane, Glycerin, Butylene Glycol, Methyl Trimethicone, PEG-10 Dimethicone, Silica, Disteardimonium Hectorite, Sodium Chloride, Phenoxyethanol, CI 77891, CI 77491, CI 77492, CI 77499.",
+    use: ["Zvoľte odtieň pri prirodzenom dennom svetle.", "Rozotrite malé množstvo od stredu tváre smerom von štetcom, hubkou alebo prstami.", "Krytie pridávajte v tenkých vrstvách a zafixujte podľa typu pleti."]
+  },
+  "dior-forever-concealer": {
+    description: "Krémový korektor poskytuje cielené krytie a hladký finiš na tmavých kruhoch i drobných nedokonalostiach. Roztiera sa bez ostrých okrajov a možno ho použiť samostatne alebo spolu s make-upom.",
+    ingredients: ["Glycerín pomáha udržať komfort v citlivej oblasti pod očami.", "Filmotvorné zložky podporujú rovnomerné krytie.", "Pigmenty korigujú vzhľad farebných nerovností."],
+    inci: "Aqua, Dimethicone, Glycerin, Isododecane, Butylene Glycol, Phenyl Trimethicone, PEG-10 Dimethicone, Disteardimonium Hectorite, Silica, Sodium Chloride, Phenoxyethanol, CI 77891, CI 77491, CI 77492, CI 77499.",
+    use: ["Aplikujte malé množstvo pod oči alebo priamo na nedokonalosť.", "Jemne vklepte prstenníkom, hubkou alebo štetcom; neťahajte citlivú pokožku.", "Podľa potreby zafixujte malým množstvom púdru."]
+  },
+  "chanel-joues-contraste": {
+    description: "Jemne mletá púdrová lícenka sa ľahko rozpracuje do prirodzeného farebného závoja. Umožňuje vrstviť intenzitu a dodáva lícam svieži, upravený vzhľad bez ostrých prechodov.",
+    ingredients: ["Mica a pigmenty vytvárajú rovnomerný farebný efekt.", "Zmäkčujúce estery podporujú hladké rozotretie.", "Talc pomáha textúre ľahko sa naberať a rozpracovať."],
+    inci: "Talc, Mica, Nylon-12, Magnesium Myristate, Dimethicone, Caprylic/Capric Triglyceride, Silica, Zinc Stearate, Phenoxyethanol, Tin Oxide, CI 77891, CI 77491, CI 77492, CI 77499.",
+    use: ["Štetcom naberte malé množstvo a prebytok jemne oklepte.", "Nanášajte na jablká líc smerom k spánkom.", "Intenzitu budujte postupne; aplikujte po make-upe a pred finálnym fixačným krokom."]
+  },
+  "givenchy-prisme-libre": {
+    description: "Štyri farebne vyvážené odtiene sa po premiešaní menia na ľahký zamatový závoj. Púder pomáha zmatniť lesk a opticky zjemniť vzhľad pleti bez hrubého nánosu.",
+    ingredients: ["Talc a silica pomáhajú absorbovať povrchový lesk.", "Mica podporuje jemný optický finiš.", "Pigmenty umožňujú farebné vyváženie pleti."],
+    inci: "Talc, Mica, Silica, Nylon-12, Dimethicone, Magnesium Myristate, Zinc Stearate, Lauroyl Lysine, Phenoxyethanol, Tin Oxide, CI 77891, CI 77491, CI 77492, CI 77499.",
+    use: ["Pred použitím uzavretý obal jemne pretrepte, aby sa odtiene premiešali.", "Štetcom naberte malé množstvo a oklepte prebytok.", "Zľahka poprášte T-zónu alebo celú tvár; počas dňa podľa potreby obnovte."]
+  },
+  "guerlain-terracotta-light": {
+    description: "Ľahká bronzujúca textúra spája odtiene do prirodzene teplého, slnkom pobozkaného finišu. Jemne rozptýlený púder zvýrazní kontúry bez ostrých línií a ľahko sa vrství.",
+    ingredients: ["Minerálne pigmenty vytvárajú bronzujúci efekt.", "Mica dodáva púdru jemný svetelný odraz.", "Zmäkčujúce zložky podporujú hladké rozotretie."],
+    inci: "Talc, Mica, Synthetic Fluorphlogopite, Dimethicone, Magnesium Stearate, Caprylic/Capric Triglyceride, Silica, Zinc Stearate, Parfum, Tin Oxide, CI 77491, CI 77492, CI 77499.",
+    use: ["Veľkým mäkkým štetcom naberte malé množstvo.", "Zľahka prejdite po miestach, ktoré prirodzene zachytáva slnko: líca, čelo a nos.", "Rozpracujte okraje a podľa potreby pridajte ďalšiu tenkú vrstvu."]
+  },
+  "dior-addict-lip-glow-oil": {
+    description: "Olejovo-balzamová textúra obalí pery lesklým závojom a zanechá ich hladké a hebké. Priesvitná farba sa prispôsobí zvolenému odtieňu a pôsobí upravene samostatne aj cez rúž.",
+    ingredients: ["Rastlinné oleje a emolienty zjemňujú pery.", "Vosk pomáha udržať ochranný komfortný film.", "Pigmenty a leskotvorné zložky dodávajú farebný, žiarivý efekt."],
+    inci: "Polybutene, Hydrogenated Polyisobutene, Diisostearyl Malate, Triisodecyl Trimellitate, Caprylic/Capric Triglyceride, Helianthus Annuus Seed Oil, Tocopherol, Cera Alba, Silica, Parfum, CI 15850, CI 45410.",
+    use: ["Aplikátorom naneste na čisté pery od stredu ku kútikom.", "Použite samostatne pre lesklý finiš alebo navrstvite cez rúž.", "Po použití aplikátor utrite o hrdlo obalu a produkt uzavrite."]
+  },
+  "chanel-rouge-allure-velvet": {
+    description: "Vysoko pigmentovaný rúž vytvára elegantný zamatovo matný finiš s rovnomernou farbou. Krémová textúra sa pohodlne kĺže po perách a umožňuje presné vykreslenie kontúr.",
+    ingredients: ["Vosky zabezpečujú tvar a hladké nanášanie.", "Emolientné oleje zlepšujú komfort pier.", "Pigmenty poskytujú intenzívnu, rovnomernú farbu."],
+    inci: "Ricinus Communis Seed Oil, Hydrogenated Polyisobutene, Dimethicone, Cera Microcristallina, Ozokerite, Euphorbia Cerifera Cera, Diisostearyl Malate, Tocopherol, Silica, Parfum, CI 15850, CI 77491, CI 77499.",
+    use: ["Pery pripravte balzamom a prebytok pred líčením jemne odstráňte.", "Rúž naneste od stredu smerom ku kútikom; pre presný okraj použite kontúrovaciu ceruzku.", "Pre intenzívnejšiu farbu aplikáciu zopakujte a odtlačte do vreckovky."]
+  },
+  "ysl-loveshine-candy-glaze": {
+    description: "Lesklá balzamová textúra spája sýty farebný závoj s príjemným, ošetrujúcim pocitom. Pery opticky vyhladzuje a dodáva im šťavnatý lesk bez lepkavého finišu.",
+    ingredients: ["Emolientné oleje a estery zmäkčujú pery.", "Vosk pomáha udržať balzamovú konzistenciu.", "Pigmenty dodávajú farbu a leskotvorné zložky žiarivý finiš."],
+    inci: "Diisostearyl Malate, Hydrogenated Polyisobutene, Polybutene, Caprylic/Capric Triglyceride, Ricinus Communis Seed Oil, Cera Microcristallina, Tocopherol, Silica, Parfum, CI 15850, CI 45410, CI 77491.",
+    use: ["Otočte mechanizmus len o malé množstvo produktu.", "Naneste priamo na pery od stredu ku krajom.", "Pre jemný efekt aplikujte jednu vrstvu; pre výraznejšiu farbu vrstvenie zopakujte."]
+  },
+  "tom-ford-lip-color": {
+    description: "Satinovo matný rúž ponúka sýtu farbu a hladké krytie v niekoľkých ťahoch. Krémová textúra vytvára upravený finiš a pomáha perám zachovať komfort počas nosenia.",
+    ingredients: ["Rastlinné oleje a emolienty zlepšujú sklz.", "Vosky pomáhajú farbu rovnomerne naniesť a udržať.", "Pigmenty vytvárajú saténovo matný odtieň."],
+    inci: "Ricinus Communis Seed Oil, Diisostearyl Malate, Hydrogenated Polyisobutene, Cera Microcristallina, Ozokerite, Caprylic/Capric Triglyceride, Tocopherol, Silica, Parfum, CI 15850, CI 77491, CI 77492, CI 77499.",
+    use: ["Pre hladký výsledok pery jemne pripravte a osušte.", "Naneste od stredu pier ku kontúram; pre presný okraj použite štetec.", "Vrstvite podľa požadovanej intenzity a prebytok jemne odtlačte."]
+  },
+  "sisley-nutritive-lip-balm": {
+    description: "Výživná balzamová textúra obaľuje suché pery komfortnou ochrannou vrstvou. Zanecháva ich hebkejšie a hladšie a hodí sa ako samostatná starostlivosť aj pod rúž.",
+    ingredients: ["Bambucké maslo a rastlinné oleje zjemňujú pery.", "Vosk vytvára ochranný film.", "Tokoferol pomáha chrániť olejovú zložku pred oxidáciou."],
+    inci: "Ricinus Communis Seed Oil, Butyrospermum Parkii Butter, Cera Alba, Squalane, Caprylic/Capric Triglyceride, Candelilla Cera, Tocopherol, Helianthus Annuus Seed Oil, Parfum.",
+    use: ["Naneste rovnomernú vrstvu na čisté pery podľa potreby.", "Ako nočnú starostlivosť použite o niečo hrubšiu vrstvu.", "Pred rúžom nechajte balzam vstrebať a prípadný prebytok odtlačte."]
+  },
+  "dior-diorshow-brow-styler": {
+    description: "Ultratenký hrot umožňuje doplniť obočie jemnými ťahmi pripomínajúcimi chĺpky. Vstavaná kefka zjednotí farbu a pomôže vytvarovať prirodzený, precízny oblúk.",
+    ingredients: ["Vosky a oleje zabezpečujú hladký ťah ceruzky.", "Minerálne pigmenty vytvárajú prirodzenú farbu.", "Zmäkčujúce estery podporujú rovnomerné nanášanie."],
+    inci: "Hydrogenated Coco-Glycerides, C10-18 Triglycerides, Hydrogenated Vegetable Oil, Copernicia Cerifera Cera, Synthetic Wax, Silica, Tocopherol, CI 77491, CI 77492, CI 77499.",
+    use: ["Obočie najprv prečešte kefkou v smere rastu.", "Krátkymi ľahkými ťahmi doplňte redšie miesta.", "Kefkou rozpracujte farbu a zjemnite prípadné ostré línie."]
+  },
+  "hourglass-arch-brow-gel": {
+    description: "Tónovaný gél s jemnými vláknami opticky zahusťuje obočie a fixuje ho v upravenom tvare. Malá kefka umožňuje presnú aplikáciu a prirodzené vrstvenie farby.",
+    ingredients: ["Filmotvorné polyméry pomáhajú zafixovať chĺpky.", "Vlákna a pigmenty opticky dopĺňajú hustotu a tón.", "Glycerín podporuje príjemný pocit pri nosení."],
+    inci: "Aqua, Acrylates Copolymer, Glycerin, Butylene Glycol, Nylon-6, Synthetic Fluorphlogopite, Silica, Aminomethyl Propanediol, Phenoxyethanol, CI 77491, CI 77492, CI 77499.",
+    use: ["Kefku utrite o okraj obalu, aby na nej nebolo priveľa gélu.", "Krátkymi ťahmi prečešte obočie od vnútorného kútika smerom von.", "Chĺpky nadvihnite a vytvarujte; nechajte gél zaschnúť bez dotýkania."]
+  },
+  "chanel-stylo-sourcils": {
+    description: "Vodoodolná ceruzka s presným skoseným hrotom umožňuje vykresliť aj vyplniť obočie. Kefka na druhom konci zjemní pigment a vytvorí upravený, prirodzene pôsobiaci výsledok.",
+    ingredients: ["Vosky dodávajú ceruzke tvar a priľnavosť.", "Emolienty uľahčujú kontrolované kreslenie.", "Pigmenty vytvárajú definovaný odtieň."],
+    inci: "Hydrogenated Vegetable Oil, C10-18 Triglycerides, Synthetic Wax, Hydrogenated Coco-Glycerides, Copernicia Cerifera Cera, Silica, Tocopherol, CI 77491, CI 77492, CI 77499.",
+    use: ["Obočie vyčešte a skosený hrot veďte po prirodzenom smere rastu.", "Dopĺňajte ho krátkymi ťahmi, najmä v redších miestach.", "Kefkou zjemnite farbu a upravte tvar; po použití nasaďte kryt."]
+  },
+  "ysl-couture-brow-gel": {
+    description: "Ľahký fixačný gél prečeše obočie, zvýrazní jeho tvar a zanechá čistý, prirodzený finiš. Jemná textúra pomáha skrotiť nepoddajné chĺpky bez tvrdého alebo zlepeného vzhľadu.",
+    ingredients: ["Filmotvorné polyméry pomáhajú udržať tvar.", "Glycerín a panthenol podporujú komfort chĺpkov.", "Pigmenty jemne zvýrazňujú odtieň obočia."],
+    inci: "Aqua, Alcohol Denat., Glycerin, VP/VA Copolymer, Acrylates Copolymer, Panthenol, Butylene Glycol, Aminomethyl Propanediol, Phenoxyethanol, CI 77491, CI 77492, CI 77499.",
+    use: ["Aplikátorom prečešte obočie smerom nahor a následne do strán.", "Pre prirodzený výsledok použite jednu tenkú vrstvu.", "Chĺpky vytvarujte, kým je gél vlhký, a nechajte zaschnúť."]
+  },
+  "givenchy-mister-brow-groom": {
+    description: "Priehľadný gél disciplinuje obočie a pomáha udržať jeho tvar bez viditeľnej vrstvy farby. Kefka rozloží produkt rovnomerne a zanechá chĺpky upravené, nie tvrdé.",
+    ingredients: ["Filmotvorné polyméry poskytujú ľahkú fixáciu.", "Glycerín a panthenol pomáhajú udržať pružný pocit.", "Voda tvorí ľahký, rýchlo schnúci základ."],
+    inci: "Aqua, Alcohol Denat., Glycerin, VP/VA Copolymer, PVP, Panthenol, Butylene Glycol, Carbomer, Aminomethyl Propanediol, Phenoxyethanol.",
+    use: ["Kefku jemne utrite o hrdlo obalu.", "Prečešte čisté obočie od korienkov smerom nahor a von.", "Vytvarujte chĺpky do želaného smeru a nechajte gél zaschnúť."]
+  }
+};
+
 const productCategories = Object.fromEntries(
   Object.entries(productDetails).map(([id, product]) => [id, product.categoryKey])
 );
@@ -1042,9 +1195,10 @@ function renderProductDetail() {
 
   const productId = new URLSearchParams(window.location.search).get("id");
   const product = productDetails[productId];
+  const content = productDetailContent[productId];
   const layout = document.querySelector("#product-detail-layout");
   const error = document.querySelector("#product-detail-error");
-  if (!product) {
+  if (!product || !content) {
     layout.hidden = true;
     error.hidden = false;
     return;
@@ -1054,9 +1208,18 @@ function renderProductDetail() {
   document.querySelector("#detail-name").textContent = product.name;
   document.querySelector("#detail-category").textContent = `${product.category} · ${product.brand}`;
   document.querySelector("#detail-description").textContent = product.description;
-  document.querySelector("#detail-effects").textContent = product.description;
-  document.querySelector("#detail-inci").textContent = "Úplné zloženie (INCI) nájdete na obale produktu.";
-  document.querySelector("#detail-use").textContent = "Používajte podľa pokynov výrobcu uvedených na obale.";
+  document.querySelector("#detail-long-description").textContent = content.description;
+  document.querySelector("#detail-ingredients").replaceChildren(...content.ingredients.map((ingredient) => {
+    const item = document.createElement("li");
+    item.textContent = ingredient;
+    return item;
+  }));
+  document.querySelector("#detail-inci").textContent = content.inci;
+  document.querySelector("#detail-use").replaceChildren(...content.use.map((step) => {
+    const item = document.createElement("li");
+    item.textContent = step;
+    return item;
+  }));
 
   const addButton = document.querySelector("#detail-add-to-cart");
   addButton.dataset.productId = productId;

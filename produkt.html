@@ -90,18 +90,26 @@
             <div class="product-variant-options" id="detail-variant-options" role="group" aria-label="Vyberte objem alebo veľkosť"></div>
           </div>
           <p class="product-detail-description" id="detail-description"></p>
-          <p class="product-detail-effects"><span>POPIS PRODUKTU</span><span id="detail-effects"></span></p>
           <p class="product-detail-price" id="detail-price"></p>
           <button class="checkout-button add-to-cart product-detail-add" id="detail-add-to-cart" type="button">PRIDAŤ DO KOŠÍKA</button>
-          <div class="product-detail-information">
-            <section aria-labelledby="inci-title">
-              <h2 id="inci-title">ZLOŽENIE (INCI)</h2>
+          <div class="product-detail-information" aria-label="Podrobné informácie o produkte">
+            <details class="product-detail-accordion">
+              <summary>Opis, účinky a textúra</summary>
+              <p id="detail-long-description"></p>
+            </details>
+            <details class="product-detail-accordion">
+              <summary>Kľúčové zložky a ich vlastnosti</summary>
+              <ul id="detail-ingredients"></ul>
+            </details>
+            <details class="product-detail-accordion">
+              <summary>Zloženie (INCI)</summary>
+              <p class="product-detail-disclaimer">Orientačný príklad zložiek pre daný typ produktu; presné zloženie sa môže líšiť podľa odtieňa, trhu a šarže. Rozhodujúci je zoznam na obale.</p>
               <p id="detail-inci"></p>
-            </section>
-            <section aria-labelledby="use-title">
-              <h2 id="use-title">SPÔSOB POUŽITIA</h2>
-              <p id="detail-use"></p>
-            </section>
+            </details>
+            <details class="product-detail-accordion">
+              <summary>Spôsob použitia</summary>
+              <ol id="detail-use"></ol>
+            </details>
           </div>
         </div>
       </div>

@@ -247,8 +247,8 @@ button:focus-visible {
 }
 
 .product-detail-description,
-.product-detail-effects span:last-child,
-.product-detail-information p {
+.product-detail-information p,
+.product-detail-information li {
   color: #5e5a55;
   font-size: 13px;
   line-height: 1.85;
@@ -256,28 +256,6 @@ button:focus-visible {
 
 .product-detail-description {
   margin: 0 0 1.3rem;
-}
-
-.product-detail-effects {
-  display: grid;
-  grid-template-columns: 72px 1fr;
-  gap: 0.7rem;
-  margin: 0 0 1.8rem;
-  padding: 1rem 0;
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-}
-
-.product-detail-effects span:first-child,
-.product-detail-information h2 {
-  color: var(--muted);
-  font-size: 9px;
-  font-weight: 500;
-  letter-spacing: 0.12em;
-}
-
-.product-detail-effects span:last-child {
-  font-size: 11px;
 }
 
 .product-detail-price {
@@ -302,19 +280,67 @@ button:focus-visible {
   border-top: 1px solid var(--line);
 }
 
-.product-detail-information section {
-  padding: 1.1rem 0;
+.product-detail-accordion {
   border-bottom: 1px solid var(--line);
 }
 
-.product-detail-information h2 {
-  margin: 0 0 0.55rem;
+.product-detail-accordion summary {
+  position: relative;
+  padding: 1rem 1.5rem 1rem 0;
+  color: var(--ink);
+  cursor: pointer;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.11em;
+  list-style: none;
+  text-transform: uppercase;
 }
 
-.product-detail-information p {
-  margin: 0;
-  overflow-wrap: anywhere;
+.product-detail-accordion summary::-webkit-details-marker {
+  display: none;
+}
+
+.product-detail-accordion summary::after {
+  position: absolute;
+  right: 0;
+  content: "+";
+  font-size: 16px;
+  font-weight: 300;
+}
+
+.product-detail-accordion[open] summary::after {
+  content: "−";
+}
+
+.product-detail-accordion > p,
+.product-detail-accordion > ul,
+.product-detail-accordion > ol {
+  margin: 0 0 1rem;
+}
+
+.product-detail-accordion > ul,
+.product-detail-accordion > ol {
+  padding-left: 1.25rem;
+}
+
+.product-detail-information .product-detail-disclaimer {
+  margin-bottom: 0.5rem;
+  color: var(--muted);
   font-size: 11px;
+  font-style: italic;
+}
+
+.product-detail-accordion li {
+  padding-left: 0.25rem;
+}
+
+.product-detail-accordion li + li {
+  margin-top: 0.35rem;
+}
+
+.product-detail-information #detail-inci {
+  font-size: 11px;
+  overflow-wrap: anywhere;
 }
 
 .product-detail-error {
