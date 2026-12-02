@@ -394,7 +394,10 @@ const productDetails = {
     categoryKey: "plet",
     size: "30 ml",
     price: 92,
-    images: ["img/produkt/продукты/mpgiqxyxywcr.png.jpeg"],
+    images: [
+      "img/produkt/продукты/estee-lauder-advanced-night-repair-synchronized-multi-recovery-complex-serum-75ml_1.jpg.avif",
+      "img/produkt/продукты/mpgiqxyxywcr.png.jpeg"
+    ],
     description: "Nočné regeneračné sérum pomáha vyhladzovať jemné linky, podporuje obnovu pleti a zanecháva ju žiarivú a oddýchnutú."
   },
   "la-mer-soft-cream": {
