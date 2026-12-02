@@ -81,7 +81,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 
 .house-note { display: grid; min-height: 174px; grid-template-columns: auto minmax(0, 700px) auto; align-items: center; justify-content: center; gap: 2rem; padding: 2rem 8%; background: #e0e5d4; }
 .note-mark { color: var(--tomato); font-size: 28px; }
-.house-note p { margin: 0; color: #d3d9ce; font-family: var(--serif); font-size: 28px; line-height: 1.2; }
+.house-note p { margin: 0; color: var(--pine); font-family: var(--serif); font-size: 28px; line-height: 1.2; }
 .note-tag { color: var(--pine); font-size: 8px; white-space: nowrap; }
 
 .story-section { display: grid; min-height: 700px; grid-template-columns: 1fr 1fr; background: var(--cream); }
