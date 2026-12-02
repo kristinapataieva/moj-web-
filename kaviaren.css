@@ -185,7 +185,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   .section-heading { align-items: start; flex-direction: column; gap: 1rem; padding: 2rem 0; }
   .section-heading h2, .story-copy h2, .visit-intro h2 { font-size: 42px; }
   .heading-note { max-width: 440px; }
-  .drink-grid { min-width: 920px; }
   .house-note { grid-template-columns: auto 1fr; gap: 1rem; padding: 1.8rem 5%; }
   .house-note p { font-size: 22px; }
   .note-tag { grid-column: 2; }
